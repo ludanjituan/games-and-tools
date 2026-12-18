@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="75%">
+      <stop offset="0" stop-color="#2c1d13"/>
+      <stop offset="1" stop-color="#110a06"/>
+    </radialGradient>
+    <radialGradient id="egg" cx="35%" cy="30%" r="70%">
+      <stop offset="0" stop-color="#cf9355"/>
+      <stop offset="0.45" stop-color="#8a4a20"/>
+      <stop offset="1" stop-color="#3d1c0a"/>
+    </radialGradient>
+    <linearGradient id="snake" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd58a"/>
+      <stop offset="0.5" stop-color="#e8a54b"/>
+      <stop offset="1" stop-color="#b5651d"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+
+  <path d="M 90 280 C 160 200, 250 310, 340 245 C 395 205, 440 205, 480 235"
+        fill="none" stroke="#4a2a14" stroke-width="36" stroke-linecap="round"/>
+  <path d="M 90 280 C 160 200, 250 310, 340 245 C 395 205, 440 205, 480 235"
+        fill="none" stroke="url(#snake)" stroke-width="30" stroke-linecap="round"/>
+  <path d="M 90 280 C 160 200, 250 310, 340 245 C 395 205, 440 205, 480 235"
+        fill="none" stroke="rgba(255,246,222,0.25)" stroke-width="9" stroke-linecap="round"
+        transform="translate(-4,-5)"/>
+
+  <circle cx="480" cy="235" r="21" fill="#f2b25c" stroke="#4a2a14" stroke-width="4"/>
+  <circle cx="488" cy="229" r="5.5" fill="#fffdf5"/>
+  <circle cx="490" cy="229" r="3" fill="#2a1608"/>
+  <circle cx="488" cy="243" r="5.5" fill="#fffdf5"/>
+  <circle cx="490" cy="243" r="3" fill="#2a1608"/>
+
+  <ellipse cx="545" cy="190" rx="34" ry="28" fill="rgba(0,0,0,0.4)" transform="translate(0,10)"/>
+  <ellipse cx="545" cy="190" rx="34" ry="28" fill="url(#egg)"/>
+  <ellipse cx="533" cy="178" rx="10" ry="6" fill="rgba(255,240,210,0.5)" transform="rotate(-30 533 178)"/>
+  <circle cx="529" cy="175" r="2.6" fill="rgba(255,255,255,0.85)"/>
+  <circle cx="551" cy="180" r="3" fill="#7fb069"/>
+  <circle cx="543" cy="172" r="2.4" fill="#7fb069"/>
+
+  <text x="320" y="82" text-anchor="middle" font-family="sans-serif" font-size="46" font-weight="800" fill="#ffd58a" letter-spacing="4">贪吃卤蛋</text>
+  <text x="320" y="114" text-anchor="middle" font-family="sans-serif" font-size="15" fill="rgba(255,230,200,0.45)" letter-spacing="6">SNAKE EGG</text>
+</svg>
