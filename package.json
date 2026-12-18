@@ -16,5 +16,9 @@
   },
   "author": "卤蛋集团",
   "license": "MIT",
-  "description": "卤蛋集团工具游戏集合站"
+  "description": "卤蛋集团工具游戏集合站",
+  "devDependencies": {
+    "png-to-ico": "^3.0.2",
+    "sharp": "^0.35.6"
+  }
 }

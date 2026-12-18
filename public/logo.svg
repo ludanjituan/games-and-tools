@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="egg" cx="36%" cy="28%" r="78%">
+      <stop offset="0" stop-color="#d59a5a"/>
+      <stop offset="0.48" stop-color="#8a4a20"/>
+      <stop offset="1" stop-color="#3d1c0a"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="128" height="128" rx="28" fill="#1a120c"/>
+
+  <!-- 更胖的蛋身 -->
+  <ellipse cx="64" cy="88" rx="44" ry="24" fill="rgba(0,0,0,.32)"/>
+  <path d="M64 22
+           C 42 22, 26 42, 26 68
+           C 26 94, 42 110, 64 110
+           C 86 110, 102 94, 102 68
+           C 102 42, 86 22, 64 22 Z"
+        fill="url(#egg)"/>
+
+  <!-- 高光 -->
+  <ellipse cx="46" cy="42" rx="13" ry="7" fill="rgba(255,240,210,.5)" transform="rotate(-30 46 42)"/>
+  <circle cx="40" cy="37" r="3" fill="rgba(255,255,255,.85)"/>
+
+  <!-- 墨镜，宽度收在蛋身内 -->
+  <g>
+    <path d="M32 58 Q32 52 38 52 L58 52 Q63 52 63 58 L63 70 Q63 80 53 80 L42 80 Q32 80 32 70 Z" fill="#111"/>
+    <path d="M65 58 Q65 52 70 52 L90 52 Q96 52 96 58 L96 70 Q96 80 86 80 L75 80 Q65 80 65 70 Z" fill="#111"/>
+    <line x1="61" y1="63" x2="67" y2="63" stroke="#111" stroke-width="4"/>
+    <!-- 镜片高光 -->
+    <path d="M39 58 L50 56" stroke="rgba(255,255,255,.45)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M72 58 L83 56" stroke="rgba(255,255,255,.45)" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- 微笑 -->
+  <path d="M52 90 Q64 99 76 90" fill="none" stroke="#3a1a08" stroke-width="4.5" stroke-linecap="round"/>
+</svg>
