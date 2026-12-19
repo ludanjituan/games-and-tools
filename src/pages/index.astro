@@ -61,10 +61,46 @@ const groups = [
       line-height: 1.7;
     }
     .site-footer p { margin: 0; }
+  
+    .page-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .5rem; }
+    .page-head h1 { margin: 0; }
+    .nav-actions { position: relative; display: flex; align-items: center; gap: .25rem; flex: none; }
+    .nav-icon-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 8px;
+      color: #444; text-decoration: none; border: none; background: transparent; cursor: pointer;
+    }
+    .nav-icon-btn:hover { background: rgba(0,0,0,.06); }
+    .nav-icon-btn svg { width: 20px; height: 20px; display: block; }
+    .nav-menu {
+      position: absolute; top: calc(100% + 8px); right: 0; min-width: 220px;
+      background: #fff; border: 1px solid #e5e5e5; border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.12); padding: .5rem; z-index: 20;
+    }
+    .nav-menu[hidden] { display: none; }
+    .nav-menu-group + .nav-menu-group { margin-top: .5rem; padding-top: .5rem; border-top: 1px solid #eee; }
+    .nav-menu-item { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .35rem .5rem; font-size: .9rem; }
+    .nav-menu-item .label { color: #555; }
+    .nav-menu-social { display: flex; gap: .5rem; padding: .25rem .5rem; }
+    .theme-switch {
+      position: relative; width: 40px; height: 22px; border-radius: 999px;
+      background: #d8d8d8; border: none; cursor: pointer; padding: 0; transition: background .2s;
+    }
+    .theme-switch[aria-checked="true"] { background: #e8a54b; }
+    .theme-switch .thumb {
+      position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%;
+      background: #fff; transition: transform .2s; box-shadow: 0 1px 3px rgba(0,0,0,.25);
+    }
+    .theme-switch[aria-checked="true"] .thumb { transform: translateX(18px); }
   </style>
 </head>
 <body>
-<h1>卤蛋集团工具游戏集合站</h1>
+<div class="page-head">
+    <h1>卤蛋集团工具游戏集合站</h1>
+    <div class="nav-actions">
+      <a class="nav-icon-btn" href="https://github.com/ludanjituan/games-and-tools" aria-label="github" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+    </div>
+  </div>
   <form id="search-form" onsubmit="return false">
     <input name="q" id="q" placeholder="搜索游戏或标签..." />
   </form>
@@ -94,7 +130,6 @@ const groups = [
     <p><a href="http://ludan.zh.kg:45678/" target="_blank" rel="noopener noreferrer">聊天站</a></p>
     </aside>
   </div>
-
 
   <footer class="site-footer">
     <p>卤蛋集团 · 本项目采用 MIT 开源</p>
