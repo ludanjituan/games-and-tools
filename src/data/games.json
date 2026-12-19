@@ -3,9 +3,13 @@
     "slug": "snake-egg",
     "title": "贪吃卤蛋",
     "description": "一条贪吃的小蛇，专挑卤蛋下手。方向键 / WASD 控制，滑动屏幕也能玩。",
-    "tags": ["休闲", "街机", "原创"],
+    "tags": [
+      "休闲",
+      "街机",
+      "原创"
+    ],
     "type": "web",
-    "playUrl": "/games/snake-egg/index.html",
+    "playUrl": "/play/snake-egg/index.html",
     "cover": "/covers/snake-egg.svg",
     "version": "1.0.0",
     "updated": "2026-12-18",
