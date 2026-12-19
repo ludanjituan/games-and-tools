@@ -191,7 +191,7 @@
     <button class="eq" data-action="eq">=</button>
   </div>
 
-  <div class="hint">支持键盘输入 · Enter 计算 · Esc 清空 · ans 上一结果 · logN 任意底数</div>
+  <div class="hint">支持键盘输入 · Enter 计算 · Delete 清空 · ans 上一结果 · logN 任意底数</div>
 </div>
 
 <script>
@@ -502,7 +502,7 @@
     else if (/^[a-zA-Z]$/.test(k)) { e.preventDefault(); insert(k.toLowerCase()); }
     else if (k === 'Enter' || k === '=') { e.preventDefault(); doEquals(); }
     else if (k === 'Backspace') { e.preventDefault(); backspace(); }
-    else if (k === 'Escape' || k === 'Delete') { e.preventDefault(); clearAll(); }
+    else if (k === 'Delete') { e.preventDefault(); clearAll(); }
     else if (k === ' ') { e.preventDefault(); }
   });
 

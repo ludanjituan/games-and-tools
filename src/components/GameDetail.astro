@@ -11,6 +11,42 @@ const { game } = Astro.props;
   <style>
     body { font-family: system-ui, sans-serif; max-width: 960px; margin: 0 auto; padding: 2rem 1rem; }
     iframe { width: 100%; aspect-ratio: 16/9; border: 1px solid #ddd; border-radius: 12px; }
+    .big-screen-toggle {
+      margin: 0 0 1rem;
+      padding: .45rem .75rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+    }
+    .play-area { position: relative; }
+    .home-button {
+      display: none;
+      position: fixed;
+      top: .75rem;
+      left: .75rem;
+      z-index: 2;
+      padding: .35rem .55rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, .9);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, .25);
+      font-size: .75rem;
+      text-decoration: none;
+    }
+    body.big-screen { margin: 0; padding: 0; max-width: none; overflow: hidden; }
+    body.big-screen .page-content,
+    body.big-screen .big-screen-toggle { display: none; }
+    body.big-screen .play-area {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      background: #000;
+    }
+    body.big-screen .iframe-shell,
+    body.big-screen iframe { width: 100%; height: 100%; }
+    body.big-screen iframe { border: 0; border-radius: 0; }
+    body.big-screen .home-button { display: block; }
     .meta { color: #666; font-size: .9rem; margin: .5rem 0 1.5rem; }
     a { color: #2563eb; }
     .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
@@ -56,41 +92,69 @@ const { game } = Astro.props;
   </style>
 </head>
 <body>
-  <p><a href="/">← 返回主页</a></p>
-  <h1>{game.title}</h1>
+  <div class="page-content">
+    <p><a href="/">← 返回主页</a></p>
+    <h1>{game.title}</h1>
 
-  <div class="meta">
-    {game.changelog && game.changelog.length > 0 ? (
-      <details class="changelog">
-        <summary>v{game.version} · 更新于 {game.updated}</summary>
-        <div class="changelog-body">
-          {game.changelog.map(entry => (
-            <div class="changelog-entry">
-              <div>
-                <span class="ver">v{entry.version}</span>
-                <span class="date">{entry.date}</span>
+    <div class="meta">
+      {game.changelog && game.changelog.length > 0 ? (
+        <details class="changelog">
+          <summary>v{game.version} · 更新于 {game.updated}</summary>
+          <div class="changelog-body">
+            {game.changelog.map(entry => (
+              <div class="changelog-entry">
+                <div>
+                  <span class="ver">v{entry.version}</span>
+                  <span class="date">{entry.date}</span>
+                </div>
+                <ul>
+                  {entry.changes.map(c => <li>{c}</li>)}
+                </ul>
               </div>
-              <ul>
-                {entry.changes.map(c => <li>{c}</li>)}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </details>
-    ) : (
-      <span>v{game.version} · 更新于 {game.updated}</span>
-    )}
+            ))}
+          </div>
+        </details>
+      ) : (
+        <span>v{game.version} · 更新于 {game.updated}</span>
+      )}
+    </div>
+
+    <div class="tags">{game.tags.map(t => <span class="tag">{t}</span>)}</div>
+    <p>{game.description}</p>
   </div>
 
-  <div class="tags">{game.tags.map(t => <span class="tag">{t}</span>)}</div>
-  <p>{game.description}</p>
-
   {game.type === 'web' && (
-    <iframe src={game.playUrl} allowfullscreen title={game.title}></iframe>
+    <button class="big-screen-toggle" type="button" aria-pressed="false">大屏模式</button>
+    <div class="play-area">
+      <a class="home-button" href="/">← 返回主页</a>
+      <div class="iframe-shell">
+        <iframe src={game.playUrl} allowfullscreen title={game.title}></iframe>
+      </div>
+    </div>
   )}
 
   {game.type === 'download' && (
     <p><a href={game.downloadUrl} target="_blank" rel="noopener">下载游戏包</a></p>
   )}
+
+  <script>
+    const toggle = document.querySelector('.big-screen-toggle');
+
+    function exitBigScreen() {
+      document.body.classList.remove('big-screen');
+      if (toggle) toggle.setAttribute('aria-pressed', 'false');
+    }
+
+    toggle?.addEventListener('click', () => {
+      document.body.classList.add('big-screen');
+      toggle.setAttribute('aria-pressed', 'true');
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && document.body.classList.contains('big-screen')) {
+        exitBigScreen();
+      }
+    });
+  </script>
 </body>
 </html>
