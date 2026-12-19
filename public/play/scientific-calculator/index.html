@@ -394,7 +394,7 @@
     if (!isFinite(n)) return n > 0 ? '∞' : '-∞';
     if (Object.is(n, -0)) return '0';
     const abs = Math.abs(n);
-    if (abs < 1e-12) return '0';
+    if (abs === 0) return '0';
     if (Number.isInteger(n) && abs < 1e12) return String(n);
     if (abs >= 1e12 || abs < 1e-9) return toSci(n);
     let s = n.toPrecision(12);

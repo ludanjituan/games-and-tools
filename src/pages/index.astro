@@ -1,5 +1,10 @@
 ---
 import games from '../data/games.json';
+
+const groups = [
+  { key: 'games', label: '游戏', items: games.filter(g => g.category !== 'tools') },
+  { key: 'tools', label: '工具', items: games.filter(g => g.category === 'tools') },
+];
 ---
 <!doctype html>
 <html lang="zh-CN">
@@ -23,46 +28,104 @@ import games from '../data/games.json';
     .friend-links a { color: #2563eb; }
     form { margin-bottom: 2rem; }
     input { width: 100%; padding: .75rem; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; box-sizing: border-box; }
+      .group { margin-bottom: 2rem; }
+    .group-title { font-size: 1.1rem; margin: 0 0 .75rem; color: #444; }
+    mark { background: #ffe58f; color: inherit; padding: 0 .1em; border-radius: 2px; }
   </style>
 </head>
 <body>
   <h1>卤蛋集团工具游戏集合站</h1>
-  <form method="get" id="search-form">
+  <form id="search-form" onsubmit="return false">
     <input name="q" id="q" placeholder="搜索游戏或标签..." />
   </form>
-  <div class="grid" id="grid">
-    {games.map(g => (
-      <a class="card" href={`/${g.category ?? 'games'}/${g.slug}/`} data-title={g.title.toLowerCase()} data-tags={g.tags.join(',').toLowerCase()}>
-        <img src={g.cover} alt={g.title} loading="lazy" />
-        <div class="card-body">
-          <h2>{g.title}</h2>
-          <p>{g.description}</p>
-          <div class="tags">{g.tags.map(t => <span class="tag">{t}</span>)}</div>
-        </div>
-      </a>
-    ))}
+  {groups.map(section => section.items.length > 0 && (
+  <div class="group" data-group={section.key}>
+    <h2 class="group-title">{section.label}</h2>
+    <div class="grid">
+      {section.items.map(g => (
+        <a class="card" href={`/${g.category ?? 'games'}/${g.slug}/`} data-title={g.title.toLowerCase()} data-tags={g.tags.join(',').toLowerCase()}>
+          <img src={g.cover} alt={g.title} loading="lazy" />
+          <div class="card-body">
+            <h2>{g.title}</h2>
+            <p>{g.description}</p>
+            <div class="tags">{g.tags.map(t => <span class="tag">{t}</span>)}</div>
+          </div>
+        </a>
+      ))}
+    </div>
   </div>
+))}
   <p id="empty" style="display:none">没有匹配的游戏。</p>
   <section class="friend-links">
     <h2>友情链接</h2>
     <p><a href="http://ludan.zh.kg:45678/" target="_blank" rel="noopener noreferrer">聊天站</a></p>
   </section>
   <script>
-    const params = new URLSearchParams(location.search);
-    const q = (params.get('q') ?? '').toLowerCase();
     const input = document.getElementById('q');
-    if (input) input.value = q;
-    if (q) {
-      let visible = 0;
-      document.querySelectorAll('#grid .card').forEach(el => {
-        const text = (el.dataset.title || '') + ' ' + (el.dataset.tags || '');
-        if (text.includes(q)) { visible++; } else { el.style.display = 'none'; }
-      });
-      if (visible === 0) {
-        const empty = document.getElementById('empty');
-        if (empty) empty.style.display = 'block';
-      }
+    const cards = Array.from(document.querySelectorAll('.card'));
+    const groups = Array.from(document.querySelectorAll('.group'));
+
+    cards.forEach(card => {
+      const titleEl = card.querySelector('h2');
+      const descEl = card.querySelector('p');
+      const tagEls = card.querySelectorAll('.tag');
+      card._orig = {
+        title: titleEl ? titleEl.textContent : '',
+        desc: descEl ? descEl.textContent : '',
+        tags: Array.from(tagEls).map(t => t.textContent)
+      };
+    });
+
+    function escapeHTML(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
+
+    function highlight(text, q) {
+      const safe = escapeHTML(text);
+      if (!q) return safe;
+      const safeQ = escapeHTML(q);
+      const lower = safe.toLowerCase();
+      const lowerQ = safeQ.toLowerCase();
+      let out = '';
+      let idx = 0;
+      while (true) {
+        const pos = lower.indexOf(lowerQ, idx);
+        if (pos === -1) { out += safe.slice(idx); break; }
+        out += safe.slice(idx, pos) + '<mark>' + safe.slice(pos, pos + lowerQ.length) + '</mark>';
+        idx = pos + lowerQ.length;
+      }
+      return out;
+    }
+
+    function applyFilter() {
+      const q = (input ? input.value : '').trim();
+      let total = 0;
+      cards.forEach(card => {
+        const text = ((card.dataset.title || '') + ' ' + (card.dataset.tags || ''));
+        const match = !q || text.includes(q.toLowerCase());
+        card.style.display = match ? '' : 'none';
+        if (match) total++;
+        const titleEl = card.querySelector('h2');
+        const descEl = card.querySelector('p');
+        const tagEls = card.querySelectorAll('.tag');
+        if (titleEl && card._orig) titleEl.innerHTML = highlight(card._orig.title, q);
+        if (descEl && card._orig) descEl.innerHTML = highlight(card._orig.desc, q);
+        if (card._orig) tagEls.forEach((t, i) => { if (card._orig.tags[i] !== undefined) t.innerHTML = highlight(card._orig.tags[i], q); });
+      });
+      groups.forEach(g => {
+        const has = Array.from(g.querySelectorAll('.card')).some(c => c.style.display !== 'none');
+        g.style.display = has ? '' : 'none';
+      });
+      const empty = document.getElementById('empty');
+      if (empty) empty.style.display = total === 0 ? 'block' : 'none';
+    }
+
+    if (input) input.addEventListener('input', applyFilter);
+
+    const params = new URLSearchParams(location.search);
+    const initialQ = params.get('q') || '';
+    if (input) input.value = initialQ;
+    if (initialQ) applyFilter();
   </script>
 </body>
 </html>
