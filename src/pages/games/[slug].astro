@@ -1,101 +1,12 @@
 ---
 import games from '../../data/games.json';
+import GameDetail from '../../components/GameDetail.astro';
 
 export function getStaticPaths() {
-  return games.map(g => ({ params: { slug: g.slug }, props: { game: g } }));
+  return games
+    .filter(g => g.category !== 'tools')
+    .map(g => ({ params: { slug: g.slug }, props: { game: g } }));
 }
 const { game } = Astro.props;
 ---
-<!doctype html>
-<html lang="zh-CN">
-<head>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{game.title} · 卤蛋集团工具游戏集合站</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 960px; margin: 0 auto; padding: 2rem 1rem; }
-    iframe { width: 100%; aspect-ratio: 16/9; border: 1px solid #ddd; border-radius: 12px; }
-    .meta { color: #666; font-size: .9rem; margin: .5rem 0 1.5rem; }
-    a { color: #2563eb; }
-    .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
-    .tag { font-size: .75rem; background: #f0f0f0; padding: .2rem .5rem; border-radius: 999px; }
-
-    .changelog {
-      display: inline-block;
-      color: #666;
-      font-size: .9rem;
-    }
-    .changelog summary {
-      cursor: pointer;
-      list-style: none;
-      display: inline-flex;
-      align-items: center;
-      gap: .4rem;
-      padding: .25rem .6rem;
-      border: 1px solid #e5e5e5;
-      border-radius: 999px;
-      user-select: none;
-    }
-    .changelog summary::-webkit-details-marker { display: none; }
-    .changelog summary::after {
-      content: '▾';
-      font-size: .75rem;
-      opacity: .6;
-      transition: transform .15s ease;
-    }
-    .changelog[open] summary::after { transform: rotate(180deg); }
-    .changelog-body {
-      margin-top: .75rem;
-      border: 1px solid #e5e5e5;
-      border-radius: 10px;
-      padding: .9rem 1rem;
-      background: #fafafa;
-      color: #333;
-    }
-    .changelog-entry + .changelog-entry { margin-top: .9rem; padding-top: .9rem; border-top: 1px dashed #e5e5e5; }
-    .changelog-entry .ver { font-weight: 700; }
-    .changelog-entry .date { color: #999; font-size: .8rem; margin-left: .5rem; }
-    .changelog-entry ul { margin: .5rem 0 0; padding-left: 1.2rem; }
-    .changelog-entry li { line-height: 1.7; }
-  </style>
-</head>
-<body>
-  <p><a href="/">← 返回主页</a></p>
-  <h1>{game.title}</h1>
-
-  <div class="meta">
-    {game.changelog && game.changelog.length > 0 ? (
-      <details class="changelog">
-        <summary>v{game.version} · 更新于 {game.updated}</summary>
-        <div class="changelog-body">
-          {game.changelog.map(entry => (
-            <div class="changelog-entry">
-              <div>
-                <span class="ver">v{entry.version}</span>
-                <span class="date">{entry.date}</span>
-              </div>
-              <ul>
-                {entry.changes.map(c => <li>{c}</li>)}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </details>
-    ) : (
-      <span>v{game.version} · 更新于 {game.updated}</span>
-    )}
-  </div>
-
-  <div class="tags">{game.tags.map(t => <span class="tag">{t}</span>)}</div>
-  <p>{game.description}</p>
-
-  {game.type === 'web' && (
-    <iframe src={game.playUrl} allowfullscreen title={game.title}></iframe>
-  )}
-
-  {game.type === 'download' && (
-    <p><a href={game.downloadUrl} target="_blank" rel="noopener">下载游戏包</a></p>
-  )}
-</body>
-</html>
+<GameDetail game={game} />

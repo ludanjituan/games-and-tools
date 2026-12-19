@@ -25,5 +25,83 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "scientific-calculator",
+    "category": "tools",
+    "title": "科学计算器",
+    "description": "图形按键科学计算器，支持三角函数、对数、根号、幂运算和键盘输入。",
+    "tags": [
+      "工具",
+      "数学"
+    ],
+    "type": "web",
+    "playUrl": "/play/scientific-calculator/index.html",
+    "cover": "/covers/scientific-calculator.svg",
+    "version": "1.0.6",
+    "updated": "2026-12-19",
+    "changelog": [
+      {
+        "version": "1.0.6",
+        "date": "2026-12-19",
+        "changes": [
+          "新增 Ans 上一结果引用，支持键盘输入 ans",
+          "科学记数法改为 a*10^b 形式显示",
+          "大于等于 10^12 或小于 10^-9 的结果自动使用科学记数法"
+        ]
+      },
+      {
+        "version": "1.0.5",
+        "date": "2026-12-19",
+        "changes": [
+          "对数按钮整理为 lg、log₂、logₙ",
+          "删除 log₅ 按钮",
+          "lg 表示以 10 为底，logₙ 支持任意底数"
+        ]
+      },
+      {
+        "version": "1.0.4",
+        "date": "2026-12-19",
+        "changes": [
+          "修复 logN 解析：log3(8)、log7(49) 等不再被错误插入乘号",
+          "新增 logₙ 按钮，点击后输入底数，如 log3(8)"
+        ]
+      },
+      {
+        "version": "1.0.3",
+        "date": "2026-12-19",
+        "changes": [
+          "支持任意底数对数 logN，如 log3、log7、log192、log1024",
+          "log 仍表示以 10 为底，ln 表示自然对数"
+        ]
+      },
+      {
+        "version": "1.0.2",
+        "date": "2026-12-19",
+        "changes": [
+          "新增 log₂、log₅ 按钮与解析支持",
+          "新增 asin、acos、atan 按钮"
+        ]
+      },
+      {
+        "version": "1.0.1",
+        "date": "2026-12-19",
+        "changes": [
+          "支持键盘直接输入函数名（sin、cos、tan、ln、log、sqrt、abs 等）",
+          "支持键盘输入 pi、e，不再强制把 p 转为 π",
+          "不拦截 Ctrl / Cmd 快捷键"
+        ]
+      },
+      {
+        "version": "1.0.0",
+        "date": "2026-12-19",
+        "changes": [
+          "图形按键界面，支持点击与键盘输入",
+          "支持三角函数、对数、根号、幂、π、e",
+          "支持 DEG / RAD 切换",
+          "实时预览结果，按 = 固定结果"
+        ]
+      }
+    ]
   }
 ]

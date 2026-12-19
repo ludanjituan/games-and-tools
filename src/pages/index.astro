@@ -29,7 +29,7 @@ import games from '../data/games.json';
   </form>
   <div class="grid" id="grid">
     {games.map(g => (
-      <a class="card" href={`/games/${g.slug}/`} data-title={g.title.toLowerCase()} data-tags={g.tags.join(',').toLowerCase()}>
+      <a class="card" href={`/${g.category ?? 'games'}/${g.slug}/`} data-title={g.title.toLowerCase()} data-tags={g.tags.join(',').toLowerCase()}>
         <img src={g.cover} alt={g.title} loading="lazy" />
         <div class="card-body">
           <h2>{g.title}</h2>

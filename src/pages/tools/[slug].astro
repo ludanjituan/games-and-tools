@@ -1,0 +1,12 @@
+---
+import games from '../../data/games.json';
+import GameDetail from '../../components/GameDetail.astro';
+
+export function getStaticPaths() {
+  return games
+    .filter(g => g.category === 'tools')
+    .map(g => ({ params: { slug: g.slug }, props: { game: g } }));
+}
+const { game } = Astro.props;
+---
+<GameDetail game={game} />
