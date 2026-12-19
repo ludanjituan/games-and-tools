@@ -103,5 +103,32 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "rescue-egg",
+    "category": "games",
+    "title": "救救卤蛋",
+    "description": "按住画线挡住飞来的小蜜蜂，别让它们蛰到戴墨镜的卤蛋。",
+    "tags": [
+      "休闲",
+      "益智",
+      "原创"
+    ],
+    "type": "web",
+    "playUrl": "/play/rescue-egg/index.html",
+    "cover": "/covers/rescue-egg.svg",
+    "version": "1.0.0",
+    "updated": "2026-12-19",
+    "changelog": [
+      {
+        "version": "1.0.0",
+        "date": "2026-12-19",
+        "changes": [
+          "首个版本上线",
+          "画线阻挡蜜蜂，墨水随时间恢复",
+          "支持鼠标与触摸屏，最高分本地保存"
+        ]
+      }
+    ]
   }
 ]

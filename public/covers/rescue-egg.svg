@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="75%">
+      <stop offset="0" stop-color="#2c1d13"/>
+      <stop offset="1" stop-color="#110a06"/>
+    </radialGradient>
+    <radialGradient id="egg" cx="35%" cy="28%" r="75%">
+      <stop offset="0" stop-color="#d59a5a"/>
+      <stop offset="0.48" stop-color="#8a4a20"/>
+      <stop offset="1" stop-color="#3d1c0a"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+
+  <!-- 防护圈弧线 -->
+  <path d="M 175 180 A 145 145 0 0 1 465 180" fill="none" stroke="rgba(255,213,138,.25)" stroke-width="18" stroke-linecap="round"/>
+  <path d="M 175 180 A 145 145 0 0 1 465 180" fill="none" stroke="#ffe3b0" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- 卤蛋 -->
+  <ellipse cx="320" cy="196" rx="54" ry="68" fill="url(#egg)"/>
+  <ellipse cx="298" cy="166" rx="18" ry="9" fill="rgba(255,240,210,.5)" transform="rotate(-30 298 166)"/>
+  <circle cx="290" cy="158" r="4.5" fill="rgba(255,255,255,.85)"/>
+
+  <!-- 墨镜 -->
+  <rect x="262" y="180" width="52" height="32" rx="12" fill="#111"/>
+  <rect x="326" y="180" width="52" height="32" rx="12" fill="#111"/>
+  <rect x="312" y="190" width="16" height="6" fill="#111"/>
+  <path d="M274 188 L294 184" stroke="rgba(255,255,255,.42)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M338 188 L358 184" stroke="rgba(255,255,255,.42)" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- 微笑 -->
+  <path d="M292 232 Q320 250 348 232" fill="none" stroke="#3a1a08" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- 左上蜜蜂 -->
+  <g transform="translate(140 105) rotate(-30)">
+    <ellipse cx="-10" cy="-14" rx="8" ry="15" fill="rgba(255,250,235,.5)"/>
+    <ellipse cx="10" cy="-14" rx="8" ry="15" fill="rgba(255,250,235,.5)"/>
+    <ellipse cx="0" cy="0" rx="16" ry="22" fill="#ffd166"/>
+    <ellipse cx="0" cy="-3" rx="15" ry="5" fill="#22170f"/>
+    <ellipse cx="0" cy="9" rx="14" ry="4.5" fill="#22170f"/>
+    <circle cx="-6" cy="-12" r="4" fill="#fffdf5"/>
+    <circle cx="6" cy="-12" r="4" fill="#fffdf5"/>
+    <circle cx="-6" cy="-13" r="2" fill="#1a1008"/>
+    <circle cx="6" cy="-13" r="2" fill="#1a1008"/>
+  </g>
+
+  <!-- 右上蜜蜂 -->
+  <g transform="translate(505 115) rotate(30)">
+    <ellipse cx="-10" cy="-14" rx="8" ry="15" fill="rgba(255,250,235,.5)"/>
+    <ellipse cx="10" cy="-14" rx="8" ry="15" fill="rgba(255,250,235,.5)"/>
+    <ellipse cx="0" cy="0" rx="16" ry="22" fill="#ffd166"/>
+    <ellipse cx="0" cy="-3" rx="15" ry="5" fill="#22170f"/>
+    <ellipse cx="0" cy="9" rx="14" ry="4.5" fill="#22170f"/>
+    <circle cx="-6" cy="-12" r="4" fill="#fffdf5"/>
+    <circle cx="6" cy="-12" r="4" fill="#fffdf5"/>
+    <circle cx="-6" cy="-13" r="2" fill="#1a1008"/>
+    <circle cx="6" cy="-13" r="2" fill="#1a1008"/>
+  </g>
+
+  <text x="320" y="68" text-anchor="middle" font-family="sans-serif" font-size="42" font-weight="800" fill="#ffd58a" letter-spacing="4">救救卤蛋</text>
+  <text x="320" y="98" text-anchor="middle" font-family="sans-serif" font-size="14" fill="rgba(255,230,200,.45)" letter-spacing="6">RESCUE EGG</text>
+</svg>
