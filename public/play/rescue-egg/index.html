@@ -26,133 +26,82 @@
   }
   .hud {
     position: fixed;
-    top: 14px;
-    left: 16px;
-    right: 16px;
+    top: 12px;
+    left: 14px;
+    right: 14px;
     z-index: 2;
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 10px;
     pointer-events: none;
   }
-  .hud-left { display: flex; gap: 10px; }
+  .hud-left { display: flex; gap: 8px; }
   .stat {
     background: rgba(255,255,255,.06);
     border: 1px solid rgba(255,255,255,.08);
     border-radius: 12px;
-    padding: 6px 14px;
+    padding: 5px 12px;
     text-align: center;
-    min-width: 68px;
+    min-width: 64px;
     backdrop-filter: blur(8px);
   }
-  .stat span {
-    display: block;
-    font-size: 10px;
-    opacity: .55;
-    letter-spacing: 2px;
-  }
-  .stat b {
-    font-size: 18px;
-    font-variant-numeric: tabular-nums;
-    color: #ffd58a;
-  }
-  .hud-right {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 8px;
-  }
-  .hearts {
-    display: flex;
-    gap: 5px;
-    background: rgba(255,255,255,.06);
-    border: 1px solid rgba(255,255,255,.08);
-    border-radius: 12px;
-    padding: 6px 10px;
-    backdrop-filter: blur(8px);
-  }
-  .heart {
-    width: 16px;
-    height: 16px;
-    transition: transform .15s ease, opacity .2s ease;
-  }
-  .heart.lost { opacity: .22; transform: scale(.85); }
-  .ink-wrap {
-    width: 130px;
+  .stat span { display: block; font-size: 10px; opacity: .55; letter-spacing: 2px; }
+  .stat b { font-size: 17px; color: #ffd58a; font-variant-numeric: tabular-nums; }
+  .hud-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; pointer-events: auto; }
+  .timer-wrap {
+    width: 132px;
     background: rgba(255,255,255,.06);
     border: 1px solid rgba(255,255,255,.08);
     border-radius: 10px;
     padding: 5px 8px;
     backdrop-filter: blur(8px);
   }
-  .ink-label {
-    display: flex;
-    justify-content: space-between;
-    font-size: 10px;
+  .timer-label { display: flex; justify-content: space-between; font-size: 10px; opacity: .7; margin-bottom: 3px; }
+  .timer-bar { height: 6px; border-radius: 999px; background: rgba(255,255,255,.12); overflow: hidden; }
+  .timer-fill { height: 100%; width: 100%; border-radius: 999px; background: linear-gradient(90deg, #e8a54b, #ffe3b0); }
+  .mini-btn {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.15);
+    color: #f5e6d3;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .mini-btn:hover { background: rgba(255,255,255,.16); }
+  .tip {
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    z-index: 2;
+    font-size: 12px;
     opacity: .65;
-    margin-bottom: 3px;
-    letter-spacing: 1px;
-  }
-  .ink-bar {
-    height: 6px;
+    background: rgba(0,0,0,.35);
+    padding: 5px 12px;
     border-radius: 999px;
-    background: rgba(255,255,255,.12);
-    overflow: hidden;
-  }
-  .ink-fill {
-    height: 100%;
-    width: 100%;
-    border-radius: 999px;
-    background: linear-gradient(90deg, #e8a54b, #ffe3b0);
-    transition: width .06s linear;
+    pointer-events: none;
+    transition: opacity .2s;
   }
   .overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 5;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(12, 8, 5, .76);
+    position: fixed; inset: 0; z-index: 5;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(12, 8, 5, .78);
     backdrop-filter: blur(6px);
     padding: 24px;
     transition: opacity .25s ease;
   }
-  .overlay.hidden {
-    opacity: 0;
-    pointer-events: none;
-  }
-  .panel {
-    text-align: center;
-    max-width: 400px;
-  }
-  .panel h1 {
-    margin: 0 0 10px;
-    font-size: 32px;
-    color: #ffd58a;
-    letter-spacing: 3px;
-    text-shadow: 0 4px 20px rgba(232, 165, 75, .35);
-  }
-  .panel p {
-    margin: 0 0 22px;
-    opacity: .75;
-    font-size: 13px;
-    line-height: 1.8;
-  }
+  .overlay.hidden { opacity: 0; pointer-events: none; }
+  .panel { text-align: center; max-width: 420px; }
+  .panel h1 { margin: 0 0 10px; font-size: 32px; color: #ffd58a; letter-spacing: 3px; }
+  .panel p { margin: 0 0 22px; opacity: .78; font-size: 13px; line-height: 1.8; }
   .panel p b { color: #ffd58a; }
   button.primary {
     background: linear-gradient(180deg, #ffd58a, #e8a54b);
-    color: #2a1608;
-    border: none;
-    border-radius: 999px;
-    padding: 12px 36px;
-    font-size: 15px;
-    font-weight: 800;
-    letter-spacing: 2px;
+    color: #2a1608; border: none; border-radius: 999px;
+    padding: 12px 36px; font-size: 15px; font-weight: 800; letter-spacing: 2px;
     cursor: pointer;
     box-shadow: 0 8px 22px rgba(232, 165, 75, .35);
-    transition: transform .15s ease;
   }
   button.primary:active { transform: scale(.95); }
 </style>
@@ -162,23 +111,24 @@
 
 <div class="hud">
   <div class="hud-left">
-    <div class="stat"><span>分数</span><b id="score">0</b></div>
-    <div class="stat"><span>最高</span><b id="best">0</b></div>
+    <div class="stat"><span>关卡</span><b id="level">1</b></div>
   </div>
   <div class="hud-right">
-    <div class="hearts" id="hearts"></div>
-    <div class="ink-wrap">
-      <div class="ink-label"><span>墨水</span><span id="inkPct">100%</span></div>
-      <div class="ink-bar"><div class="ink-fill" id="inkFill"></div></div>
+    <div class="timer-wrap">
+      <div class="timer-label"><span>坚守</span><span id="timerPct">10.0s</span></div>
+      <div class="timer-bar"><div class="timer-fill" id="timerFill"></div></div>
     </div>
+    <button id="clearBtn" class="mini-btn" type="button">重画</button>
   </div>
 </div>
+
+<div class="tip" id="tip">按住画一笔，松手后开始出蜜蜂</div>
 
 <div class="overlay" id="overlay">
   <div class="panel">
     <h1 id="ovTitle">救救卤蛋</h1>
-    <p id="ovDesc">按住鼠标或手指<b>画线</b>，挡住飞来的蜜蜂<br>别让它们蛰到戴墨镜的卤蛋</p>
-    <button class="primary" id="ovBtn">开始护蛋</button>
+    <p id="ovDesc">按住画<b>一笔</b>，松手后不能再画<br>蜜蜂会从顶部蜂巢飞下来撞罩子<br>撑过 10 秒且卤蛋没被蛰到就过关</p>
+    <button class="primary" id="ovBtn">开始</button>
   </div>
 </div>
 
@@ -188,69 +138,70 @@
 
   const canvas = document.getElementById('game');
   const ctx = canvas.getContext('2d');
-  const scoreEl = document.getElementById('score');
-  const bestEl = document.getElementById('best');
-  const heartsEl = document.getElementById('hearts');
-  const inkFill = document.getElementById('inkFill');
-  const inkPct = document.getElementById('inkPct');
+  const levelEl = document.getElementById('level');
+  const timerFill = document.getElementById('timerFill');
+  const timerPct = document.getElementById('timerPct');
+  const clearBtn = document.getElementById('clearBtn');
+  const tipEl = document.getElementById('tip');
   const overlay = document.getElementById('overlay');
   const ovTitle = document.getElementById('ovTitle');
   const ovDesc = document.getElementById('ovDesc');
   const ovBtn = document.getElementById('ovBtn');
 
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const SURVIVE_TIME = 10;
+  const GRAVITY = 1500;
+  const STEP = 1 / 60;
+  const SEG_DIST = 10;
+  const LINE_R = 3.5;
+  const MAX_POINTS = 260;
+
   let W = 0, H = 0;
   let bgCanvas = null;
+  let groundY = 0;
+  let hive = { x: 0, y: 0, r: 32 };
 
-  let state = 'ready'; // ready | playing | over
-  let score = 0;
-  let best = 0;
-  try { best = Number(localStorage.getItem('rescueEggBest') || 0); } catch (e) {}
-  bestEl.textContent = String(best);
+  let egg = {
+    x: 0, y: 0, vx: 0, vy: 0, r: 36,
+    angle: 0, omega: 0
+  };
+  let eggHome = { x: 0, y: 0 };
 
-  const MAX_HP = 3;
-  let hp = MAX_HP;
-  const MAX_INK = 100;
-  let ink = MAX_INK;
-  let invuln = 0;
+  // phase: ready | drawing | playing | over | win
+  let phase = 'ready';
+  let level = 1;
   let elapsed = 0;
-  let spawnTimer = 0;
-  let shake = 0;
   let time = 0;
+  let shake = 0;
+  let spawnTimer = 0.8;
 
-  let egg = { x: 0, y: 0, r: 38 };
-  let bees = [];
-  let strokes = [];
-  let particles = [];
-  let popups = [];
-
-  let drawing = false;
+  let body = null;
   let currentStroke = null;
+  let drawing = false;
   let pointerId = null;
-
-  const heartSvg = '<svg class="heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.2C.3 8.3 2.3 4 6.4 4c2.2 0 3.8 1.1 5.6 3.2C13.8 5.1 15.4 4 17.6 4c4.1 0 6.1 4.3 4.4 7.8C19.5 16.4 12 21 12 21z" fill="#ff8a7a"/></svg>';
-  function renderHearts() {
-    let html = '';
-    for (let i = 0; i < MAX_HP; i++) {
-      html += i < hp ? heartSvg : heartSvg.replace('class="heart"', 'class="heart lost"');
-    }
-    heartsEl.innerHTML = html;
-  }
-
-  function updateInkUI() {
-    const pct = Math.max(0, Math.min(100, Math.round(ink)));
-    inkFill.style.width = pct + '%';
-    inkPct.textContent = pct + '%';
-  }
+  let lastPoint = null;
+  let bees = [];
+  let particles = [];
 
   function resize() {
     W = window.innerWidth;
     H = window.innerHeight;
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
-    egg.x = W / 2;
-    egg.y = H / 2;
-    egg.r = Math.max(26, Math.min(48, Math.min(W, H) * 0.09));
+    groundY = H - 44;
+
+    hive.r = Math.max(26, Math.min(38, W * 0.065));
+    hive.x = W * 0.5;
+    hive.y = hive.r + 14;
+
+    egg.r = Math.max(22, Math.min(40, Math.min(W, H) * 0.072));
+    eggHome.x = W * 0.5;
+    eggHome.y = groundY - egg.r * 1.22;
+
+    if (phase === 'ready' || phase === 'drawing') {
+      resetEgg();
+    }
+
     buildBg();
   }
 
@@ -261,454 +212,509 @@
     const b = bgCanvas.getContext('2d');
     b.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const g = b.createRadialGradient(W / 2, H * 0.45, 0, W / 2, H / 2, Math.max(W, H) * 0.75);
+    const g = b.createRadialGradient(W / 2, H * 0.45, 0, W / 2, H / 2, Math.max(W, H) * 0.78);
     g.addColorStop(0, '#2c1d13');
     g.addColorStop(0.65, '#150e0a');
     g.addColorStop(1, '#0b0705');
     b.fillStyle = g;
     b.fillRect(0, 0, W, H);
 
-    const step = 34;
-    b.fillStyle = 'rgba(255, 220, 170, 0.055)';
-    for (let y = step / 2; y < H; y += step) {
-      for (let x = step / 2; x < W; x += step) {
-        b.beginPath();
-        b.arc(x, y, 1.1, 0, Math.PI * 2);
-        b.fill();
-      }
-    }
+    b.fillStyle = '#221710';
+    b.fillRect(0, groundY, W, H - groundY);
+    b.fillStyle = 'rgba(255, 220, 170, 0.1)';
+    b.fillRect(0, groundY, W, 2);
   }
 
-  let audioCtx = null;
-  function ensureAudio() {
-    if (!audioCtx) {
-      try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { audioCtx = null; }
-    }
-    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  function eggHalfHeight() {
+    const upright = Math.abs(Math.cos(egg.angle));
+    return egg.r * (1.0 + 0.22 * upright);
   }
 
-  function beep(f1, f2, dur, type, vol) {
-    if (!audioCtx) return;
-    const t0 = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = type || 'sine';
-    osc.frequency.setValueAtTime(f1, t0);
-    osc.frequency.exponentialRampToValueAtTime(Math.max(1, f2), t0 + dur);
-    gain.gain.setValueAtTime(vol || 0.07, t0);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start(t0);
-    osc.stop(t0 + dur);
+  function resetEgg() {
+    egg.x = eggHome.x;
+    egg.y = groundY - eggHalfHeight();
+    egg.vx = 0;
+    egg.vy = 0;
+    egg.angle = 0;
+    egg.omega = 0;
   }
 
-  function playBounce() { beep(520, 760, 0.09, 'triangle', 0.08); }
-  function playHurt() { beep(240, 80, 0.35, 'sawtooth', 0.1); }
-  function playStart() { beep(440, 660, 0.14, 'sine', 0.07); }
+  function updateTimerUI() {
+    const remain = Math.max(0, SURVIVE_TIME - elapsed);
+    timerFill.style.width = (remain / SURVIVE_TIME * 100) + '%';
+    timerPct.textContent = remain.toFixed(1) + 's';
+  }
 
-  function reset() {
-    score = 0;
-    scoreEl.textContent = '0';
-    hp = MAX_HP;
-    renderHearts();
-    ink = MAX_INK;
-    updateInkUI();
-    invuln = 0;
+  function resetRound() {
     elapsed = 0;
-    spawnTimer = 0.8;
     shake = 0;
-    bees = [];
-    strokes = [];
-    particles = [];
-    popups = [];
-    drawing = false;
+    spawnTimer = 0.8;
+    body = null;
     currentStroke = null;
+    drawing = false;
+    pointerId = null;
+    lastPoint = null;
+    bees = [];
+    particles = [];
+    resetEgg();
+    updateTimerUI();
   }
 
-  function startGame() {
-    ensureAudio();
-    playStart();
-    reset();
-    state = 'playing';
+  function enterDrawing() {
+    resetRound();
+    phase = 'drawing';
     overlay.classList.add('hidden');
+    tipEl.style.opacity = '0.85';
+    tipEl.textContent = '按住画一笔，松手后开始出蜜蜂';
   }
 
-  function gameOver() {
-    state = 'over';
-    playHurt();
-    if (score > best) {
-      best = score;
-      bestEl.textContent = String(best);
-      try { localStorage.setItem('rescueEggBest', String(best)); } catch (e) {}
-    }
+  function startPlaying() {
+    phase = 'playing';
+    elapsed = 0;
+    spawnTimer = 0.65;
+    tipEl.style.opacity = '0';
+  }
+
+  function gameOver(title, desc, isWin) {
+    phase = isWin ? 'win' : 'over';
     overlay.classList.remove('hidden');
-    ovTitle.textContent = '卤蛋被蛰晕了';
-    ovDesc.innerHTML = '坚守得分 <b>' + score + '</b> · 最高 ' + best;
-    ovBtn.textContent = '再来一局';
+    ovTitle.textContent = title;
+    ovDesc.innerHTML = desc;
+    ovBtn.textContent = isWin ? '下一关' : '重试本关';
   }
 
-  function spawnBee() {
-    const angle = Math.random() * Math.PI * 2;
-    const dist = Math.max(W, H) * 0.62 + 50;
-    const speed = Math.min(230, 105 + elapsed * 3.4);
-    const r = Math.max(9, Math.min(14, Math.min(W, H) * 0.017));
-    bees.push({
-      x: egg.x + Math.cos(angle) * dist,
-      y: egg.y + Math.sin(angle) * dist,
-      vx: 0,
-      vy: 0,
-      r,
-      speed,
-      stun: 0,
-      hitCd: 0,
-      phase: Math.random() * Math.PI * 2,
-      wing: Math.random() * 10,
-      heading: angle + Math.PI
-    });
-  }
-
-  function burst(x, y, color, count, spd) {
-    for (let i = 0; i < count; i++) {
-      const a = Math.random() * Math.PI * 2;
-      const v = (0.3 + Math.random() * 0.7) * (spd || 160);
-      particles.push({
-        x, y,
-        vx: Math.cos(a) * v,
-        vy: Math.sin(a) * v,
-        life: 0.35 + Math.random() * 0.35,
-        maxLife: 0.7,
-        size: 2.5 + Math.random() * 3.5,
-        color
-      });
+  ovBtn.addEventListener('click', () => {
+    if (phase === 'win') {
+      level++;
+      levelEl.textContent = String(level);
     }
-  }
+    enterDrawing();
+  });
 
-  function addPopup(x, y, text) {
-    popups.push({ x, y, text, life: 0.8 });
-  }
+  clearBtn.addEventListener('click', () => {
+    if (phase === 'playing' || phase === 'drawing' || phase === 'over' || phase === 'win') {
+      enterDrawing();
+    }
+  });
 
-  function getPointerPos(e) {
+  function getPos(e) {
     const rect = canvas.getBoundingClientRect();
     return { x: e.clientX - rect.left, y: e.clientY - rect.top };
   }
 
-  canvas.addEventListener('pointerdown', (e) => {
-    if (state !== 'playing') return;
-    ensureAudio();
-    e.preventDefault();
-    canvas.setPointerCapture(e.pointerId);
-    pointerId = e.pointerId;
-    const p = getPointerPos(e);
-    if (ink < 1.5) return;
-    drawing = true;
-    currentStroke = {
-      points: [p],
-      age: 0,
-      duration: 7.0,
-      width: 9
-    };
-    strokes.push(currentStroke);
-  });
-
-  canvas.addEventListener('pointermove', (e) => {
-    if (!drawing || state !== 'playing' || e.pointerId !== pointerId || !currentStroke) return;
-    e.preventDefault();
-    const p = getPointerPos(e);
-    const pts = currentStroke.points;
-    const last = pts[pts.length - 1];
-    const dist = Math.hypot(p.x - last.x, p.y - last.y);
-    if (dist < 5) return;
-    const cost = dist * 0.15;
-    if (ink < cost) {
-      if (ink <= 0) {
-        drawing = false;
-        currentStroke = null;
-      }
-      return;
-    }
-    ink -= cost;
-    updateInkUI();
-    pts.push(p);
-  });
-
-  function endDraw(e) {
-    if (e && pointerId !== null && e.pointerId !== pointerId) return;
-    drawing = false;
-    currentStroke = null;
-    pointerId = null;
-  }
-  canvas.addEventListener('pointerup', endDraw);
-  canvas.addEventListener('pointercancel', endDraw);
-
-  ovBtn.addEventListener('click', () => {
-    ensureAudio();
-    startGame();
-  });
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden && state === 'playing') {
-      state = 'over';
-      overlay.classList.remove('hidden');
-      ovTitle.textContent = '已暂停';
-      ovDesc.innerHTML = '点击下方按钮重新开始';
-      ovBtn.textContent = '重新开始';
-    }
-  });
-
-  function pointSegDist(px, py, x1, y1, x2, y2) {
+  function distToSeg(px, py, x1, y1, x2, y2) {
     const dx = x2 - x1, dy = y2 - y1;
     const l2 = dx * dx + dy * dy;
     let t = l2 ? ((px - x1) * dx + (py - y1) * dy) / l2 : 0;
     t = Math.max(0, Math.min(1, t));
     const cx = x1 + t * dx;
     const cy = y1 + t * dy;
-    const ddx = px - cx;
-    const ddy = py - cy;
-    const dist = Math.hypot(ddx, ddy);
-    return { dist, cx, cy, nx: ddx / (dist || 1), ny: ddy / (dist || 1) };
+    const ddx = px - cx, ddy = py - cy;
+    const d = Math.hypot(ddx, ddy);
+    return { dist: d, cx, cy, nx: d ? ddx / d : 0, ny: d ? ddy / d : -1 };
   }
 
-  function update(dt) {
+  function makeBody(worldPts) {
+    let cx = 0, cy = 0;
+    for (const p of worldPts) { cx += p.x; cy += p.y; }
+    cx /= worldPts.length;
+    cy /= worldPts.length;
+
+    const local = worldPts.map(p => ({ x: p.x - cx, y: p.y - cy }));
+    let maxR = 0;
+    for (const p of local) maxR = Math.max(maxR, Math.hypot(p.x, p.y));
+
+    const closed = worldPts.length > 4 && Math.hypot(
+      worldPts[0].x - worldPts[worldPts.length - 1].x,
+      worldPts[0].y - worldPts[worldPts.length - 1].y
+    ) < 26;
+
+    const mass = Math.max(2, worldPts.length);
+    return {
+      cx, cy,
+      angle: 0,
+      vx: 0, vy: 0, omega: 0,
+      local,
+      closed,
+      radius: maxR,
+      mass,
+      invMass: 1 / mass,
+      invI: 1 / (mass * maxR * maxR * 0.18 + 600),
+      resting: false
+    };
+  }
+
+  function worldPoints(b) {
+    const c = Math.cos(b.angle);
+    const s = Math.sin(b.angle);
+    const out = [];
+    for (const p of b.local) {
+      out.push({
+        x: b.cx + p.x * c - p.y * s,
+        y: b.cy + p.x * s + p.y * c
+      });
+    }
+    return out;
+  }
+
+  function forEachSegment(wp, closed, fn) {
+    for (let i = 1; i < wp.length; i++) {
+      if (fn(wp[i - 1], wp[i])) return true;
+    }
+    if (closed && wp.length > 2) {
+      if (fn(wp[wp.length - 1], wp[0])) return true;
+    }
+    return false;
+  }
+
+  canvas.addEventListener('pointerdown', (e) => {
+    if (phase !== 'drawing') return;
+    e.preventDefault();
+    canvas.setPointerCapture(e.pointerId);
+    pointerId = e.pointerId;
+    const p = getPos(e);
+    drawing = true;
+    lastPoint = p;
+    currentStroke = { points: [{ x: p.x, y: p.y }] };
+  });
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (!drawing || phase !== 'drawing' || e.pointerId !== pointerId || !currentStroke) return;
+    e.preventDefault();
+    const p = getPos(e);
+    const d = Math.hypot(p.x - lastPoint.x, p.y - lastPoint.y);
+    if (d < SEG_DIST) return;
+    if (currentStroke.points.length >= MAX_POINTS) return;
+
+    const prev = currentStroke.points[currentStroke.points.length - 1];
+    const step = Math.min(d, SEG_DIST * 1.2);
+    const nx = (p.x - prev.x) / d;
+    const ny = (p.y - prev.y) / d;
+    currentStroke.points.push({ x: prev.x + nx * step, y: prev.y + ny * step });
+    lastPoint = p;
+  });
+
+  function endDraw(e) {
+    if (e && pointerId !== null && e.pointerId !== pointerId) return;
+    if (phase === 'drawing' && drawing && currentStroke) {
+      const pts = currentStroke.points;
+      let len = 0;
+      for (let i = 1; i < pts.length; i++) {
+        len += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+      }
+      if (pts.length >= 2 && len >= 30) {
+        body = makeBody(pts);
+        startPlaying();
+      }
+    }
+    drawing = false;
+    currentStroke = null;
+    pointerId = null;
+    lastPoint = null;
+  }
+  canvas.addEventListener('pointerup', endDraw);
+  canvas.addEventListener('pointercancel', endDraw);
+
+  function burst(x, y, color, count, spd) {
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const v = (0.3 + Math.random() * 0.7) * (spd || 90);
+      particles.push({
+        x, y,
+        vx: Math.cos(a) * v,
+        vy: Math.sin(a) * v,
+        life: 0.3 + Math.random() * 0.35,
+        maxLife: 0.65,
+        size: 2 + Math.random() * 3,
+        color
+      });
+    }
+  }
+
+  function spawnBee() {
+    const spd = 72 + level * 6;
+    const ang = Math.PI * 0.5 + (Math.random() - 0.5) * 0.35;
+    bees.push({
+      x: hive.x + (Math.random() - 0.5) * hive.r * 0.3,
+      y: hive.y + hive.r * 0.52,
+      vx: Math.cos(ang) * spd,
+      vy: Math.sin(ang) * spd,
+      r: 9,
+      speed: spd,
+      phase: Math.random() * Math.PI * 2,
+      wing: Math.random() * 10,
+      calm: 0
+    });
+    burst(hive.x, hive.y + hive.r * 0.55, '#ffd166', 3, 50);
+  }
+
+  function collideBodyGround(b) {
+    const wp = worldPoints(b);
+    let maxY = -Infinity;
+    for (const p of wp) if (p.y > maxY) maxY = p.y;
+    const limit = groundY - LINE_R;
+
+    if (maxY > limit) {
+      b.cy -= maxY - limit;
+      if (b.vy > 0) b.vy = 0;
+      b.vx *= 0.78;
+      b.omega *= 0.65;
+      if (Math.abs(b.vx) < 5) b.vx = 0;
+      if (Math.abs(b.omega) < 0.05) b.omega = 0;
+      if (b.vy === 0 && b.vx === 0 && b.omega === 0) b.resting = true;
+    }
+
+    let minX = Infinity, maxX = -Infinity;
+    for (const p of wp) {
+      if (p.x < minX) minX = p.x;
+      if (p.x > maxX) maxX = p.x;
+    }
+    if (minX < LINE_R) {
+      b.cx += LINE_R - minX;
+      if (b.vx < 0) b.vx = 0;
+      b.omega *= 0.7;
+    }
+    if (maxX > W - LINE_R) {
+      b.cx -= maxX - (W - LINE_R);
+      if (b.vx > 0) b.vx = 0;
+      b.omega *= 0.7;
+    }
+  }
+
+  function collideBodyEgg(b) {
+    const wp = worldPoints(b);
+    const er = egg.r * 1.02;
+
+    forEachSegment(wp, b.closed, (p1, p2) => {
+      const res = distToSeg(egg.x, egg.y, p1.x, p1.y, p2.x, p2.y);
+      const minDist = er + LINE_R;
+      if (res.dist < minDist) {
+        const overlap = minDist - res.dist;
+        const nx = res.nx;
+        const ny = res.ny;
+
+        const bodyShare = 0.25 / (1 + b.mass * 0.004);
+        b.cx += nx * overlap * bodyShare;
+        b.cy += ny * overlap * bodyShare;
+        egg.x -= nx * overlap * (1 - bodyShare);
+        egg.y -= ny * overlap * (1 - bodyShare);
+
+        egg.vx -= nx * overlap * 18;
+        if (Math.abs(nx) > 0.22) {
+          egg.omega += -nx * Math.abs(overlap) * 0.28;
+        }
+
+        const rx = res.cx - b.cx;
+        const ry = res.cy - b.cy;
+        b.vx += nx * overlap * 2.5 * b.invMass * 10;
+        b.vy += ny * overlap * 1.2 * b.invMass * 10;
+        b.omega += (rx * ny - ry * nx) * overlap * b.invI * 60;
+        b.resting = false;
+        return true;
+      }
+      return false;
+    });
+  }
+
+  function simulateBody(dt) {
+    if (!body) return;
+    const b = body;
+
+    if (!b.resting) {
+      const gScale = 0.9 + Math.min(0.35, b.mass * 0.003);
+      b.vy += GRAVITY * gScale * dt;
+      b.cx += b.vx * dt;
+      b.cy += b.vy * dt;
+      b.angle += b.omega * dt;
+
+      b.vx *= Math.pow(0.992, dt * 60);
+      b.vy *= Math.pow(0.992, dt * 60);
+      b.omega *= Math.pow(0.97, dt * 60);
+      b.omega = Math.max(-3, Math.min(3, b.omega));
+    }
+
+    for (let iter = 0; iter < 3; iter++) {
+      collideBodyGround(b);
+      collideBodyEgg(b);
+    }
+  }
+
+  function simulateEgg(dt) {
+    egg.vy += GRAVITY * dt;
+    egg.x += egg.vx * dt;
+    egg.y += egg.vy * dt;
+    egg.angle += egg.omega * dt;
+
+    if (egg.angle > Math.PI / 2) {
+      egg.angle = Math.PI / 2;
+      egg.omega = 0;
+    } else if (egg.angle < -Math.PI / 2) {
+      egg.angle = -Math.PI / 2;
+      egg.omega = 0;
+    }
+
+    const floor = groundY - eggHalfHeight();
+    if (egg.y > floor) {
+      egg.y = floor;
+      egg.vy = 0;
+      egg.vx *= 0.8;
+    }
+    if (egg.x < egg.r) {
+      egg.x = egg.r;
+      egg.vx = 0;
+    } else if (egg.x > W - egg.r) {
+      egg.x = W - egg.r;
+      egg.vx = 0;
+    }
+
+    egg.vx *= Math.pow(0.97, dt * 60);
+    egg.omega *= Math.pow(0.98, dt * 60);
+    if (Math.abs(egg.vx) < 0.2) egg.vx = 0;
+    if (Math.abs(egg.omega) < 0.002) egg.omega = 0;
+  }
+
+  function collideBeeWithBody(bee) {
+    if (!body) return false;
+    const b = body;
+    const wp = worldPoints(b);
+    const radius = bee.r + LINE_R;
+
+    let hit = null;
+    forEachSegment(wp, b.closed, (p1, p2) => {
+      const res = distToSeg(bee.x, bee.y, p1.x, p1.y, p2.x, p2.y);
+      if (res.dist < radius) {
+        hit = res;
+        return true;
+      }
+      return false;
+    });
+
+    if (!hit) return false;
+
+    const nx = hit.nx;
+    const ny = hit.ny;
+
+    bee.x = hit.cx + nx * (radius + 0.8);
+    bee.y = hit.cy + ny * (radius + 0.8);
+
+    const vn = bee.vx * nx + bee.vy * ny;
+    if (vn < 0) {
+      bee.vx -= 2 * vn * nx;
+      bee.vy -= 2 * vn * ny;
+    }
+
+    bee.vx *= 0.45;
+    bee.vy *= 0.45;
+    bee.calm = 0.55;
+
+    const weight = 1 / (1 + b.mass * 0.025);
+    const impulse = 22 * weight;
+    b.vx -= nx * impulse;
+    b.vy -= ny * impulse * 0.6;
+
+    const rx = hit.cx - b.cx;
+    const ry = hit.cy - b.cy;
+    b.omega += (rx * (-ny * impulse) - ry * (-nx * impulse)) * b.invI * 900;
+    b.resting = false;
+
+    burst(hit.cx, hit.cy, '#ffd166', 3, 55);
+    return true;
+  }
+
+  function updateBees(dt) {
+    for (let i = bees.length - 1; i >= 0; i--) {
+      const b = bees[i];
+      b.wing += dt * 28;
+      if (b.calm > 0) b.calm = Math.max(0, b.calm - dt);
+
+      const targetAngle = Math.atan2(egg.y - b.y, egg.x - b.x);
+      const sway = b.calm > 0 ? 0.04 : 0.12;
+      const desired = targetAngle + Math.sin(b.phase + time * 1.6) * sway;
+
+      let cur = Math.atan2(b.vy, b.vx);
+      if (b.vx === 0 && b.vy === 0) cur = desired;
+      let diff = desired - cur;
+      while (diff > Math.PI) diff -= Math.PI * 2;
+      while (diff < -Math.PI) diff += Math.PI * 2;
+
+      const turnSpeed = b.calm > 0 ? 1.2 : 2.6;
+      cur += diff * Math.min(1, dt * turnSpeed);
+
+      const curSpd = Math.hypot(b.vx, b.vy);
+      const targetSpd = b.speed;
+      const newSpd = curSpd + (targetSpd - curSpd) * Math.min(1, dt * 1.8);
+
+      b.vx = Math.cos(cur) * newSpd;
+      b.vy = Math.sin(cur) * newSpd;
+
+      const moveX = b.vx * dt;
+      const moveY = b.vy * dt;
+      const dist = Math.hypot(moveX, moveY);
+      const steps = Math.max(1, Math.ceil(dist / 2.5));
+
+      let collided = false;
+      for (let st = 1; st <= steps; st++) {
+        b.x += moveX / steps;
+        b.y += moveY / steps;
+        if (collideBeeWithBody(b)) {
+          collided = true;
+          break;
+        }
+      }
+
+      if (!collided) {
+        if (Math.hypot(b.x - egg.x, b.y - egg.y) < egg.r * 1.02 + b.r * 0.55) {
+          shake = 14;
+          burst(b.x, b.y, '#ff8a7a', 18, 140);
+          gameOver('卤蛋被蛰到了', '第 ' + level + ' 关失败<br>罩子被撞开了，再试一次', false);
+          return;
+        }
+      }
+
+      if (b.x < -90 || b.x > W + 90 || b.y > H + 90) {
+        bees.splice(i, 1);
+      }
+    }
+  }
+
+  function step(dt) {
     time += dt;
-    if (shake > 0) shake = Math.max(0, shake - dt * 26);
+    if (shake > 0) shake = Math.max(0, shake - dt * 24);
 
     for (let i = particles.length - 1; i >= 0; i--) {
       const p = particles[i];
       p.x += p.vx * dt;
       p.y += p.vy * dt;
-      p.vx *= Math.pow(0.92, dt * 60);
-      p.vy *= Math.pow(0.92, dt * 60);
+      p.vx *= Math.pow(0.94, dt * 60);
+      p.vy *= Math.pow(0.94, dt * 60);
       p.life -= dt;
       if (p.life <= 0) particles.splice(i, 1);
     }
 
-    for (let i = popups.length - 1; i >= 0; i--) {
-      const p = popups[i];
-      p.y -= dt * 36;
-      p.life -= dt * 1.4;
-      if (p.life <= 0) popups.splice(i, 1);
-    }
-
-    if (state !== 'playing') return;
+    if (phase !== 'playing') return;
 
     elapsed += dt;
-    if (invuln > 0) invuln = Math.max(0, invuln - dt);
+    updateTimerUI();
 
-    if (!drawing && ink < MAX_INK) {
-      ink = Math.min(MAX_INK, ink + dt * 13);
-      updateInkUI();
-    }
-
-    for (let i = strokes.length - 1; i >= 0; i--) {
-      const s = strokes[i];
-      s.age += dt;
-      if (s.age >= s.duration) {
-        if (currentStroke === s) { drawing = false; currentStroke = null; }
-        strokes.splice(i, 1);
-      }
-    }
+    simulateEgg(dt);
+    simulateBody(dt);
 
     spawnTimer -= dt;
-    if (spawnTimer <= 0 && bees.length < 18) {
+    if (spawnTimer <= 0 && bees.length < 12) {
       spawnBee();
-      if (elapsed > 22 && Math.random() < 0.35 && bees.length < 17) spawnBee();
-      const interval = Math.max(0.55, 1.95 - elapsed * 0.026);
-      spawnTimer = interval * (0.8 + Math.random() * 0.4);
+      const interval = Math.max(0.6, 1.15 - elapsed * 0.03 - (level - 1) * 0.04);
+      spawnTimer = interval * (0.85 + Math.random() * 0.3);
     }
 
-    for (let i = bees.length - 1; i >= 0; i--) {
-      const b = bees[i];
-      b.wing += dt * 28;
-      if (b.hitCd > 0) b.hitCd = Math.max(0, b.hitCd - dt);
+    updateBees(dt);
+    if (phase !== 'playing') return;
 
-      if (b.stun > 0) {
-        b.stun -= dt;
-        b.x += b.vx * dt;
-        b.y += b.vy * dt;
-        b.vx *= Math.pow(0.95, dt * 60);
-        b.vy *= Math.pow(0.95, dt * 60);
-      } else {
-        const baseAngle = Math.atan2(egg.y - b.y, egg.x - b.x);
-        const desired = baseAngle + Math.sin(b.phase + time * 3.1) * 0.22;
-        let cur = Math.atan2(b.vy, b.vx);
-        if (b.vx === 0 && b.vy === 0) cur = desired;
-        let diff = desired - cur;
-        while (diff > Math.PI) diff -= Math.PI * 2;
-        while (diff < -Math.PI) diff += Math.PI * 2;
-        cur += diff * Math.min(1, dt * 5.5);
-        const spd = b.speed * (1 + Math.min(0.35, elapsed * 0.004));
-        b.vx = Math.cos(cur) * spd;
-        b.vy = Math.sin(cur) * spd;
-        b.x += b.vx * dt;
-        b.y += b.vy * dt;
-        b.heading = cur;
-      }
-
-      // 与蛋碰撞
-      const dEgg = Math.hypot(b.x - egg.x, b.y - egg.y);
-      if (dEgg < egg.r + b.r * 0.75) {
-        if (invuln <= 0) {
-          hp--;
-          invuln = 1.15;
-          shake = 16;
-          playHurt();
-          burst(b.x, b.y, '#ff8a7a', 18, 210);
-          renderHearts();
-          bees.splice(i, 1);
-          if (hp <= 0) {
-            gameOver();
-          }
-          continue;
-        }
-      }
-
-      // 与画线碰撞
-      if (b.hitCd <= 0 && b.stun <= 0) {
-        let hit = null;
-        let hitStroke = null;
-        for (let si = strokes.length - 1; si >= 0 && !hit; si--) {
-          const s = strokes[si];
-          const alpha = s.age > s.duration - 1.4 ? (s.duration - s.age) / 1.4 : 1;
-          if (alpha < 0.35) continue;
-          const pts = s.points;
-          if (pts.length < 2) continue;
-          const halfW = s.width * 0.45;
-          for (let pi = 1; pi < pts.length; pi++) {
-            const res = pointSegDist(b.x, b.y, pts[pi - 1].x, pts[pi - 1].y, pts[pi].x, pts[pi].y);
-            if (res.dist < b.r + halfW) {
-              hit = res;
-              hitStroke = s;
-              break;
-            }
-          }
-        }
-
-        if (hit) {
-          const nx = hit.nx, ny = hit.ny;
-          const vn = b.vx * nx + b.vy * ny;
-          if (vn < 0) {
-            b.vx -= 2 * vn * nx;
-            b.vy -= 2 * vn * ny;
-          }
-          b.vx += nx * 135;
-          b.vy += ny * 135;
-          const push = b.r + (hitStroke ? hitStroke.width * 0.45 : 5) + 3;
-          b.x = hit.cx + nx * push;
-          b.y = hit.cy + ny * push;
-          b.stun = 0.55;
-          b.hitCd = 0.45;
-          score += 10;
-          scoreEl.textContent = String(score);
-          ink = Math.min(MAX_INK, ink + 4);
-          updateInkUI();
-          shake = Math.max(shake, 5);
-          playBounce();
-          burst(hit.cx, hit.cy, '#ffd58a', 10, 140);
-          addPopup(b.x, b.y, '+10');
-        }
-      }
+    if (elapsed >= SURVIVE_TIME) {
+      gameOver('过关！', '第 ' + level + ' 关守住了<br>继续挑战下一关', true);
     }
   }
 
-  function drawEgg() {
-    const bob = state === 'playing' ? Math.sin(time * 2.4) * 2.5 : Math.sin(time * 1.5) * 1.5;
-    const cx = egg.x;
-    const cy = egg.y + bob;
-    const r = egg.r;
-
-    // 阴影/光环
-    ctx.save();
-    const ring = ctx.createRadialGradient(cx, cy, r * 0.6, cx, cy, r * 2.2);
-    ring.addColorStop(0, 'rgba(255, 213, 138, 0.14)');
-    ring.addColorStop(1, 'rgba(255, 213, 138, 0)');
-    ctx.fillStyle = ring;
-    ctx.beginPath();
-    ctx.arc(cx, cy, r * 2.2, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-
-    ctx.save();
-    ctx.translate(cx, cy);
-    if (invuln > 0 && Math.floor(time * 16) % 2 === 0) {
-      ctx.globalAlpha = 0.45;
-    }
-
-    // 蛋身
-    const ew = r * 1.02;
-    const eh = r * 1.28;
-    const g = ctx.createRadialGradient(-ew * 0.35, -eh * 0.38, r * 0.1, 0, 0, eh * 1.1);
-    g.addColorStop(0, '#d59a5a');
-    g.addColorStop(0.48, '#8a4a20');
-    g.addColorStop(1, '#3d1c0a');
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.ellipse(0, 0, ew, eh, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // 高光
-    ctx.fillStyle = 'rgba(255, 240, 210, 0.48)';
-    ctx.beginPath();
-    ctx.ellipse(-ew * 0.38, -eh * 0.42, ew * 0.32, eh * 0.15, -0.5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-    ctx.beginPath();
-    ctx.arc(-ew * 0.46, -eh * 0.48, r * 0.075, 0, Math.PI * 2);
-    ctx.fill();
-
-    // 裂纹（受伤时）
-    if (hp < MAX_HP) {
-      ctx.strokeStyle = '#2a1206';
-      ctx.lineWidth = Math.max(1.5, r * 0.045);
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(-ew * 0.1, -eh * 0.86);
-      ctx.lineTo(ew * 0.04, -eh * 0.68);
-      ctx.lineTo(-ew * 0.08, -eh * 0.52);
-      if (hp === 1) {
-        ctx.moveTo(ew * 0.25, -eh * 0.82);
-        ctx.lineTo(ew * 0.12, -eh * 0.62);
-      }
-      ctx.stroke();
-    }
-
-    // 墨镜
-    const gy = -eh * 0.04;
-    const gw = ew * 0.84;
-    const gh = eh * 0.34;
-    ctx.fillStyle = '#111';
-    // 左镜片
-    roundRectPath(ctx, -gw * 0.55, gy - gh * 0.45, gw * 0.54, gh, gh * 0.36);
-    ctx.fill();
-    // 右镜片
-    roundRectPath(ctx, gw * 0.01, gy - gh * 0.45, gw * 0.54, gh, gh * 0.36);
-    ctx.fill();
-    // 鼻梁
-    ctx.fillRect(-gw * 0.03, gy - gh * 0.18, gw * 0.08, gh * 0.16);
-
-    // 镜片反光
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.42)';
-    ctx.lineWidth = Math.max(1.6, r * 0.055);
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(-gw * 0.42, gy - gh * 0.12);
-    ctx.lineTo(-gw * 0.22, gy - gh * 0.22);
-    ctx.moveTo(gw * 0.14, gy - gh * 0.12);
-    ctx.lineTo(gw * 0.34, gy - gh * 0.22);
-    ctx.stroke();
-
-    // 微笑
-    ctx.strokeStyle = '#3a1a08';
-    ctx.lineWidth = Math.max(2, r * 0.085);
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.arc(0, eh * 0.32, ew * 0.32, Math.PI * 0.18, Math.PI * 0.82);
-    ctx.stroke();
-
-    ctx.restore();
-  }
-
-  function roundRectPath(c, x, y, w, h, r) {
+  function roundRect(c, x, y, w, h, r) {
     const rr = Math.min(r, w / 2, h / 2);
     c.beginPath();
     c.moveTo(x + rr, y);
@@ -719,33 +725,132 @@
     c.closePath();
   }
 
+  function drawHive() {
+    const { x, y, r } = hive;
+    const wob = Math.sin(time * 2.4) * 0.02;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(1 + wob, 1 - wob);
+
+    ctx.strokeStyle = '#5a3c22';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(0, -r * 1.9);
+    ctx.lineTo(0, -r * 0.85);
+    ctx.stroke();
+
+    const layers = [
+      { cy: -r * 0.42, w: r * 1.22, h: r * 0.48 },
+      { cy: r * 0.03, w: r * 1.52, h: r * 0.54 },
+      { cy: r * 0.5, w: r * 1.02, h: r * 0.44 }
+    ];
+    for (const L of layers) {
+      const g = ctx.createLinearGradient(-L.w / 2, 0, L.w / 2, 0);
+      g.addColorStop(0, '#a96420');
+      g.addColorStop(0.5, '#f0b44c');
+      g.addColorStop(1, '#a96420');
+      ctx.fillStyle = g;
+      roundRect(ctx, -L.w / 2, L.cy - L.h / 2, L.w, L.h, L.h * 0.45);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(70, 35, 10, .55)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    ctx.fillStyle = '#261205';
+    ctx.beginPath();
+    ctx.ellipse(0, r * 0.46, r * 0.3, r * 0.18, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawEgg() {
+    const bob = phase === 'playing' ? Math.sin(time * 2.6) * 1.0 : 0;
+    const cx = egg.x;
+    const cy = egg.y + bob;
+    const r = egg.r;
+    const ew = r * 1.0;
+    const eh = r * 1.22;
+
+    ctx.fillStyle = 'rgba(0,0,0,.35)';
+    ctx.beginPath();
+    ctx.ellipse(cx, groundY + 4, ew * 1.15, r * 0.25, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(egg.angle);
+
+    const g = ctx.createRadialGradient(-ew * 0.35, -eh * 0.38, r * 0.1, 0, 0, eh * 1.15);
+    g.addColorStop(0, '#d59a5a');
+    g.addColorStop(0.48, '#8a4a20');
+    g.addColorStop(1, '#3d1c0a');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, ew, eh, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = 'rgba(255,240,210,.48)';
+    ctx.beginPath();
+    ctx.ellipse(-ew * 0.36, -eh * 0.4, ew * 0.3, eh * 0.14, -0.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.85)';
+    ctx.beginPath();
+    ctx.arc(-ew * 0.44, -eh * 0.46, r * 0.075, 0, Math.PI * 2);
+    ctx.fill();
+
+    const gy = -eh * 0.04;
+    const gw = ew * 0.86;
+    const gh = eh * 0.32;
+    ctx.fillStyle = '#111';
+    roundRect(ctx, -gw * 0.55, gy - gh * 0.45, gw * 0.54, gh, gh * 0.36);
+    ctx.fill();
+    roundRect(ctx, gw * 0.01, gy - gh * 0.45, gw * 0.54, gh, gh * 0.36);
+    ctx.fill();
+    ctx.fillRect(-gw * 0.03, gy - gh * 0.16, gw * 0.08, gh * 0.14);
+
+    ctx.strokeStyle = 'rgba(255,255,255,.42)';
+    ctx.lineWidth = Math.max(1.5, r * 0.055);
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-gw * 0.42, gy - gh * 0.12);
+    ctx.lineTo(-gw * 0.22, gy - gh * 0.22);
+    ctx.moveTo(gw * 0.14, gy - gh * 0.12);
+    ctx.lineTo(gw * 0.34, gy - gh * 0.22);
+    ctx.stroke();
+
+    ctx.strokeStyle = '#3a1a08';
+    ctx.lineWidth = Math.max(2, r * 0.08);
+    ctx.beginPath();
+    ctx.arc(0, eh * 0.3, ew * 0.3, Math.PI * 0.18, Math.PI * 0.82);
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
   function drawBee(b) {
     ctx.save();
     ctx.translate(b.x, b.y);
-    ctx.rotate((b.stun > 0 ? time * 8 : b.heading) + Math.PI / 2);
-
+    ctx.rotate(Math.atan2(b.vy, b.vx) + Math.PI / 2);
     const r = b.r;
 
-    // 翅膀
-    const flap = Math.sin(b.wing) * 0.55;
-    ctx.fillStyle = 'rgba(255, 250, 235, 0.45)';
+    const flap = Math.sin(b.wing) * 0.45;
+    ctx.fillStyle = 'rgba(255,250,235,.45)';
     for (const side of [-1, 1]) {
       ctx.save();
       ctx.translate(side * r * 0.55, -r * 0.15);
-      ctx.rotate(side * (0.55 + flap));
+      ctx.rotate(side * (0.5 + flap));
       ctx.beginPath();
       ctx.ellipse(0, -r * 0.7, r * 0.42, r * 0.85, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
     }
 
-    // 身体
     ctx.fillStyle = '#ffd166';
     ctx.beginPath();
     ctx.ellipse(0, 0, r * 0.78, r * 1.05, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // 黑条纹
     ctx.fillStyle = '#22170f';
     ctx.beginPath();
     ctx.ellipse(0, -r * 0.12, r * 0.77, r * 0.22, 0, 0, Math.PI * 2);
@@ -754,90 +859,53 @@
     ctx.ellipse(0, r * 0.42, r * 0.7, r * 0.2, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // 尾刺
     ctx.fillStyle = '#3a2a1e';
     ctx.beginPath();
     ctx.moveTo(-r * 0.18, r * 0.98);
-    ctx.lineTo(0, r * 1.48);
+    ctx.lineTo(0, r * 1.45);
     ctx.lineTo(r * 0.18, r * 0.98);
     ctx.closePath();
     ctx.fill();
 
-    // 头部眼睛
     ctx.fillStyle = '#fffdf5';
     ctx.beginPath();
-    ctx.arc(-r * 0.28, -r * 0.58, r * 0.24, 0, Math.PI * 2);
-    ctx.arc(r * 0.28, -r * 0.58, r * 0.24, 0, Math.PI * 2);
+    ctx.arc(-r * 0.27, -r * 0.58, r * 0.23, 0, Math.PI * 2);
+    ctx.arc(r * 0.27, -r * 0.58, r * 0.23, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = '#1a1008';
     ctx.beginPath();
-    ctx.arc(-r * 0.28, -r * 0.64, r * 0.12, 0, Math.PI * 2);
-    ctx.arc(r * 0.28, -r * 0.64, r * 0.12, 0, Math.PI * 2);
+    ctx.arc(-r * 0.27, -r * 0.64, r * 0.11, 0, Math.PI * 2);
+    ctx.arc(r * 0.27, -r * 0.64, r * 0.11, 0, Math.PI * 2);
     ctx.fill();
-
-    // 触角
-    ctx.strokeStyle = '#22170f';
-    ctx.lineWidth = Math.max(1.2, r * 0.1);
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(-r * 0.25, -r * 0.95);
-    ctx.lineTo(-r * 0.42, -r * 1.3);
-    ctx.moveTo(r * 0.25, -r * 0.95);
-    ctx.lineTo(r * 0.42, -r * 1.3);
-    ctx.stroke();
-
-    if (b.stun > 0) {
-      ctx.strokeStyle = '#ffd58a';
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.arc(0, 0, r * 1.5, time * 6, time * 6 + 1.8);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(0, 0, r * 1.5, time * 6 + Math.PI, time * 6 + Math.PI + 1.8);
-      ctx.stroke();
-    }
 
     ctx.restore();
   }
 
-  function drawStrokes() {
-    for (const s of strokes) {
-      const pts = s.points;
-      if (pts.length < 2) continue;
-      const remain = s.duration - s.age;
-      const alpha = remain > 1.4 ? 1 : Math.max(0, remain / 1.4);
-      if (alpha <= 0.02) continue;
+  function drawPolyline(pts, closed, isCurrent) {
+    if (!pts || pts.length < 2) return;
+    ctx.save();
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
 
-      ctx.save();
-      ctx.globalAlpha = alpha;
-      ctx.lineJoin = 'round';
-      ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+    if (closed) ctx.closePath();
 
-      ctx.beginPath();
-      ctx.moveTo(pts[0].x, pts[0].y);
-      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+    ctx.strokeStyle = 'rgba(255, 213, 138, 0.2)';
+    ctx.lineWidth = LINE_R * 2 * 2.2;
+    ctx.stroke();
 
-      ctx.strokeStyle = 'rgba(255, 213, 138, 0.22)';
-      ctx.lineWidth = s.width * 2.1;
-      ctx.stroke();
-
-      ctx.strokeStyle = '#ffe3b0';
-      ctx.lineWidth = s.width * 0.62;
-      ctx.stroke();
-
-      ctx.restore();
-    }
+    ctx.strokeStyle = isCurrent ? '#fff0cc' : '#ffe3b0';
+    ctx.lineWidth = LINE_R * 2;
+    ctx.stroke();
+    ctx.restore();
   }
 
   function render() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    if (bgCanvas) {
-      ctx.drawImage(bgCanvas, 0, 0, W, H);
-    } else {
-      ctx.fillStyle = '#150e0a';
-      ctx.fillRect(0, 0, W, H);
-    }
+    if (bgCanvas) ctx.drawImage(bgCanvas, 0, 0, W, H);
+    else { ctx.fillStyle = '#150e0a'; ctx.fillRect(0, 0, W, H); }
 
     const sx = shake > 0 ? (Math.random() - 0.5) * shake : 0;
     const sy = shake > 0 ? (Math.random() - 0.5) * shake : 0;
@@ -845,9 +913,12 @@
     ctx.save();
     ctx.translate(sx, sy);
 
-    drawStrokes();
-    drawEgg();
+    drawHive();
 
+    if (body) drawPolyline(worldPoints(body), body.closed, false);
+    if (currentStroke) drawPolyline(currentStroke.points, false, true);
+
+    drawEgg();
     for (const b of bees) drawBee(b);
 
     for (const p of particles) {
@@ -858,31 +929,28 @@
       ctx.fill();
     }
     ctx.globalAlpha = 1;
-
-    for (const p of popups) {
-      ctx.globalAlpha = Math.max(0, Math.min(1, p.life));
-      ctx.fillStyle = '#ffd58a';
-      ctx.font = '800 18px system-ui, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(p.text, p.x, p.y);
-    }
-    ctx.globalAlpha = 1;
-
     ctx.restore();
   }
 
   let lastTs = 0;
+  let acc = 0;
   function loop(ts) {
     requestAnimationFrame(loop);
-    const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0;
+    const dt = lastTs ? Math.min(0.1, (ts - lastTs) / 1000) : 0;
     lastTs = ts;
-    update(dt);
+    acc += dt;
+    let guard = 0;
+    while (acc >= STEP && guard++ < 4) {
+      step(STEP);
+      acc -= STEP;
+    }
     render();
   }
 
   window.addEventListener('resize', resize);
   resize();
-  reset();
+  resetRound();
+  levelEl.textContent = String(level);
   requestAnimationFrame(loop);
 })();
 </script>
