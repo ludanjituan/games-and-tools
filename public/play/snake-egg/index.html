@@ -206,6 +206,23 @@
   let food = null;
   let score = 0;
   let best = 0;
+
+  function getGameCloud() {
+    try {
+      if (window.parent && window.parent !== window && window.parent.GameCloud) return window.parent.GameCloud;
+    } catch (e) {}
+    return window.GameCloud || null;
+  }
+
+  async function getGameCloudReady(timeout = 3000) {
+    const start = Date.now();
+    while (Date.now() - start < timeout) {
+      const c = getGameCloud();
+      if (c && typeof c.loadBestScore === 'function') return c;
+      await new Promise(r => setTimeout(r, 100));
+    }
+    return getGameCloud();
+  }
   try { best = Number(localStorage.getItem('snakeEggBest') || 0); } catch (e) {}
   let tickMs = BASE_TICK;
   let acc = 0;
@@ -217,6 +234,16 @@
   let foodAnim = 0;
 
   bestEl.textContent = String(best);
+
+  (async () => {
+    const cloud = await getGameCloudReady();
+    if (!cloud || typeof cloud.loadBestScore !== 'function') return;
+    const cloudBest = await cloud.loadBestScore('snake-egg');
+    if (typeof cloudBest === 'number' && cloudBest > best) {
+      best = cloudBest;
+      bestEl.textContent = String(best);
+    }
+  })();
 
   function resize() {
     const rect = canvas.getBoundingClientRect();
@@ -342,6 +369,7 @@
     ovTitle.textContent = '游戏结束';
     ovDesc.innerHTML = '本局得分 <b>' + score + '</b> · 最高 ' + best;
     ovBtn.textContent = '再来一局';
+    getGameCloudReady().then(c => c?.saveBestScore?.('snake-egg', best));
   }
 
   function step() {

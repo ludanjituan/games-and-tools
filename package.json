@@ -12,6 +12,7 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
     "astro": "^7.5.2"
   },
   "author": "卤蛋集团",

@@ -1,0 +1,79 @@
+---
+import games from '../data/games.json';
+const gameList = games.filter(g => g.category !== 'tools');
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>排行榜 · 卤蛋集团工具游戏集合站</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 2rem 1rem; }
+    a { color: #2563eb; }
+    select { padding: .5rem .7rem; border-radius: 8px; border: 1px solid #ccc; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th, td { padding: .6rem .4rem; border-bottom: 1px solid #eee; text-align: left; font-variant-numeric: tabular-nums; }
+    th { color: #666; font-weight: 600; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <p><a href="/">← 返回主页</a></p>
+  <h1>排行榜</h1>
+  <p><select id="gameSelect">{gameList.map(g => <option value={g.slug}>{g.title}</option>)}</select></p>
+  <table>
+    <thead><tr><th>#</th><th>玩家</th><th>分数</th><th>更新时间</th></tr></thead>
+    <tbody id="rows"><tr><td colspan="4">加载中…</td></tr></tbody>
+  </table>
+
+  <script>
+    import { createClient } from '@supabase/supabase-js';
+
+    const supaUrl = import.meta.env.PUBLIC_SUPABASE_URL;
+    const supaKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
+    const select = document.getElementById('gameSelect');
+    const rows = document.getElementById('rows');
+
+    if (!supaUrl || !supaKey) {
+      rows.innerHTML = '<tr><td colspan="4">未配置 Supabase 环境变量</td></tr>';
+    } else {
+      const supabase = createClient(supaUrl, supaKey);
+
+      async function load(slug) {
+        rows.innerHTML = '<tr><td colspan="4">加载中…</td></tr>';
+        const { data, error } = await supabase
+          .from('high_scores')
+          .select('user_id,username,score,updated_at')
+          .eq('game_slug', slug)
+          .order('score', { ascending: false })
+          .limit(20);
+
+        if (error || !data || !data.length) {
+          rows.innerHTML = '<tr><td colspan="4">暂无成绩</td></tr>';
+          return;
+        }
+
+        rows.innerHTML = '';
+        data.forEach((r, i) => {
+          const tr = document.createElement('tr');
+          const tdRank = document.createElement('td');
+          tdRank.textContent = String(i + 1);
+          const tdUser = document.createElement('td');
+          tdUser.textContent = r.username || ('玩家 #' + String(r.user_id).slice(0, 8));
+          const tdScore = document.createElement('td');
+          tdScore.textContent = String(r.score);
+          const tdTime = document.createElement('td');
+          tdTime.textContent = new Date(r.updated_at).toLocaleString();
+          tr.append(tdRank, tdUser, tdScore, tdTime);
+          rows.appendChild(tr);
+        });
+      }
+
+      select.addEventListener('change', () => load(select.value));
+      load(select.value);
+    }
+  </script>
+</body>
+</html>
