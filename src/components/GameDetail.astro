@@ -104,12 +104,6 @@ const { game } = Astro.props;
     .changelog-entry .date { color: #999; font-size: .8rem; margin-left: .5rem; }
     .changelog-entry ul { margin: .5rem 0 0; padding-left: 1.2rem; }
     .changelog-entry li { line-height: 1.7; }
-      .player-name-row { display: flex; align-items: center; gap: .5rem; margin: 0 0 1rem; flex-wrap: wrap; }
-    .player-name-row label { font-size: .9rem; color: #666; }
-    .player-name-row input { padding: .4rem .6rem; border: 1px solid #d1d5db; border-radius: 8px; font-size: .9rem; width: 160px; }
-    .player-name-row button { padding: .4rem .8rem; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; cursor: pointer; font-size: .9rem; }
-    .player-name-row button:hover { background: #f5f5f5; }
-    .player-name-msg { font-size: .8rem; color: #16a34a; }
   </style>
 </head>
 <body>
@@ -142,12 +136,6 @@ const { game } = Astro.props;
 
     <div class="tags">{game.tags.map(t => <span class="tag">{t}</span>)}</div>
     <p>{game.description}</p>
-  <div class="player-name-row">
-      <label for="playerNameInput">昵称</label>
-      <input id="playerNameInput" maxlength="16" placeholder="输入昵称" autocomplete="off" />
-      <button id="playerNameSave" type="button">保存</button>
-      <span id="playerNameMsg" class="player-name-msg"></span>
-    </div>
   </div>
 
   {game.type === 'web' && (
@@ -188,119 +176,13 @@ const { game } = Astro.props;
     });
   </script>
 
+
 <script>
-  import { createClient } from '@supabase/supabase-js';
-
-  const supaUrl = import.meta.env.PUBLIC_SUPABASE_URL;
-  const supaKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
-
-  if (supaUrl && supaKey) {
-    const supabase = createClient(supaUrl, supaKey);
-
-    function getPlayerName() {
-      try {
-        let n = localStorage.getItem('gamesPlayerName');
-        if (!n) {
-          n = '卤蛋' + Math.floor(1000 + Math.random() * 9000);
-          localStorage.setItem('gamesPlayerName', n);
-        }
-        return n;
-      } catch (e) {
-        return '匿名卤蛋';
-      }
-    }
-
-    function setPlayerName(name) {
-      const v = String(name || '').trim().slice(0, 16);
-      if (!v) return false;
-      try { localStorage.setItem('gamesPlayerName', v); } catch (e) {}
-      return true;
-    }
-
-    async function ensureUser() {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (session && session.user) return session.user;
-      const { data, error } = await supabase.auth.signInAnonymously();
-      if (error) return null;
-      return data.user;
-    }
-
-    async function loadBestScore(gameSlug) {
-      const user = await ensureUser();
-      if (!user) return null;
-      const { data, error } = await supabase
-        .from('high_scores')
-        .select('score')
-        .eq('user_id', user.id)
-        .eq('game_slug', gameSlug)
-        .maybeSingle();
-      if (error) return null;
-      return data && typeof data.score === 'number' ? data.score : 0;
-    }
-
-    async function saveBestScore(gameSlug, score) {
-      const user = await ensureUser();
-      if (!user) return false;
-      const value = Math.max(0, Math.min(1000000, Math.floor(Number(score) || 0)));
-      const username = getPlayerName();
-      const { error } = await supabase.from('high_scores').upsert({
-        user_id: user.id,
-        game_slug: gameSlug,
-        username,
-        score: value,
-        updated_at: new Date().toISOString()
-      }, { onConflict: 'user_id,game_slug' });
-      return !error;
-    }
-
-    window.GameCloud = { ensureUser, loadBestScore, saveBestScore, getPlayerName, setPlayerName };
-  }
-
-  (function initNickname() {
-    const input = document.getElementById('playerNameInput');
-    const btn = document.getElementById('playerNameSave');
-    const msg = document.getElementById('playerNameMsg');
-    if (!input || !btn) return;
-
-    const KEY = 'gamesPlayerName';
-    const getLocal = () => {
-      try {
-        let n = localStorage.getItem(KEY);
-        if (!n) {
-          n = '卤蛋' + Math.floor(1000 + Math.random() * 9000);
-          localStorage.setItem(KEY, n);
-        }
-        return n;
-      } catch (e) { return '匿名卤蛋'; }
-    };
-    const setLocal = (v) => {
-      const s = String(v || '').trim().slice(0, 16);
-      if (!s) return false;
-      try { localStorage.setItem(KEY, s); } catch (e) {}
-      return true;
-    };
-
-    input.value = (window.GameCloud?.getPlayerName?.() ?? getLocal());
-
-    const save = () => {
-      const ok = setLocal(input.value);
-      if (ok) {
-        window.GameCloud?.setPlayerName?.(input.value);
-        if (msg) {
-          msg.textContent = '已保存';
-          msg.style.color = '#16a34a';
-          setTimeout(() => { msg.textContent = ''; }, 1500);
-        }
-      } else if (msg) {
-        msg.textContent = '昵称不能为空';
-        msg.style.color = '#dc2626';
-      }
-    };
-
-    btn.addEventListener('click', save);
-    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') save(); });
-  })();
+  import { loadScore, saveScore } from '../lib/supabase.js';
+  window.GameCloud = {
+    loadBestScore: loadScore,
+    saveBestScore: saveScore
+  };
 </script>
-
 </body>
 </html>

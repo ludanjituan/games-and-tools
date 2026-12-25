@@ -9,128 +9,128 @@ const groups = [
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>卤蛋集团工具游戏集合站</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
   <style>
+    * { box-sizing: border-box; }
     body { font-family: system-ui, sans-serif; max-width: 1120px; margin: 0 auto; padding: 2rem 1rem; }
+    .page-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .page-head h1 { margin: 0; font-size: 1.8rem; }
+    .nav-actions { position: relative; display: flex; align-items: center; gap: 8px; flex: none; }
+    .nav-link { height: 36px; display: inline-flex; align-items: center; padding: 0 .6rem; font-size: 13px; color: #2563eb; text-decoration: none; border-radius: 8px; white-space: nowrap; }
+    .nav-link:hover { background: rgba(0,0,0,.05); }
+    .nav-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 8px; color: #444; text-decoration: none; border: none; background: transparent; cursor: pointer; }
+    .nav-icon-btn:hover { background: rgba(0,0,0,.06); }
+    .nav-icon-btn svg { width: 20px; height: 20px; display: block; }
+    .nav-account { height: 36px; padding: 0 .75rem; font-size: 13px; color: #333; border: 1px solid #e5e5e5; border-radius: 999px; background: #fff; cursor: pointer; white-space: nowrap; max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
+    .nav-account:hover { background: #f5f5f5; }
+    .account-menu { position: absolute; top: calc(100% + 8px); right: 0; min-width: 180px; background: #fff; border: 1px solid #e5e5e5; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.12); padding: .5rem; z-index: 30; text-align: left; }
+    .account-menu[hidden] { display: none; }
+    .account-menu-name { padding: .4rem .5rem; font-size: .85rem; color: #666; border-bottom: 1px solid #eee; margin-bottom: .25rem; }
+    .account-menu a,
+    .account-menu button { display: block; width: 100%; text-align: left; padding: .45rem .5rem; border: none; background: transparent; cursor: pointer; font-size: .9rem; color: #333; border-radius: 6px; text-decoration: none; }
+    .account-menu a:hover,
+    .account-menu button:hover { background: #f5f5f5; }
+
+    form { margin-bottom: 1.5rem; }
+    input { width: 100%; padding: .75rem; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; }
+
+    .content-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; }
+    .main-col { flex: 1; min-width: 0; }
+    .friend-links { width: 200px; flex: none; border: 1px solid #e5e5e5; border-radius: 12px; padding: 1rem; background: #fafafa; }
+    .friend-links h2 { font-size: 1rem; margin: 0 0 .5rem; color: #444; }
+    .friend-links p { margin: 0; font-size: .9rem; }
+    .friend-links a { color: #2563eb; }
+
+    .group { margin-bottom: 2rem; }
+    .group-title { font-size: 1.1rem; margin: 0 0 .75rem; color: #444; }
     .grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
-    .card { border: 1px solid #e5e5e5; border-radius: 12px; overflow: hidden; text-decoration: none; color: inherit; }
+    .card { border: 1px solid #e5e5e5; border-radius: 12px; overflow: hidden; text-decoration: none; color: inherit; display: block; }
     .card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; background: #f5f5f5; }
     .card-body { padding: 1rem; }
     .card h2 { margin: 0 0 .5rem; font-size: 1.1rem; }
     .card p { margin: 0; color: #555; font-size: .9rem; }
     .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .75rem; }
     .tag { font-size: .75rem; background: #f0f0f0; padding: .2rem .5rem; border-radius: 999px; }
-    .content-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 1.5rem;
-    }
-    .main-col { flex: 1; min-width: 0; }
-    .friend-links {
-      width: 180px;
-      flex: none;
-      border: 1px solid #e5e5e5;
-      border-radius: 12px;
-      padding: 1rem;
-      background: #fafafa;
-    }
-    .friend-links h2 { font-size: 1rem; margin: 0 0 .5rem; color: #444; }
-    .friend-links p { margin: 0; font-size: .9rem; }
-    .friend-links a { color: #2563eb; }
-    @media (max-width: 720px) {
+    mark { background: #ffe58f; color: inherit; padding: 0 .1em; border-radius: 2px; }
+
+    .site-footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid #e5e5e5; color: #888; font-size: .85rem; text-align: center; line-height: 1.7; }
+    .site-footer p { margin: 0; }
+
+    .auth-modal[hidden] { display: none; }
+    .auth-modal { position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center; }
+    .auth-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.45); }
+    .auth-dialog { position: relative; width: min(380px, 92vw); background: #fff; border-radius: 12px; padding: 1.5rem; box-shadow: 0 20px 60px rgba(0,0,0,.3); font-size: .9rem; }
+    .auth-close { position: absolute; top: .5rem; right: .5rem; width: 28px; height: 28px; border: none; background: transparent; font-size: 20px; cursor: pointer; color: #888; }
+    .auth-title { margin: 0 0 1rem; font-size: 1.05rem; }
+    .auth-tabs { display: flex; gap: .25rem; margin-bottom: 1rem; border-bottom: 1px solid #eee; }
+    .auth-tabs button { flex: 1; padding: .6rem; border: none; background: transparent; font-size: .95rem; cursor: pointer; color: #666; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+    .auth-tabs button.active { color: #e8a54b; border-bottom-color: #e8a54b; font-weight: 600; }
+    .auth-form label { display: block; margin-bottom: .75rem; }
+    .auth-form label span { display: block; font-size: .8rem; color: #666; margin-bottom: .25rem; }
+    .auth-form input { width: 100%; padding: .55rem .7rem; border: 1px solid #ccc; border-radius: 8px; font-size: .95rem; box-sizing: border-box; }
+    .auth-error { color: #dc2626; font-size: .85rem; min-height: 1.2em; margin: .25rem 0 .5rem; }
+    .auth-primary { width: 100%; padding: .65rem; border: none; border-radius: 999px; background: linear-gradient(180deg, #ffd58a, #e8a54b); color: #2a1608; font-weight: 800; font-size: .95rem; cursor: pointer; letter-spacing: 1px; }
+    .auth-primary:disabled { opacity: .6; cursor: not-allowed; }
+    .auth-hint { margin-top: 1rem; font-size: .75rem; color: #888; text-align: center; }
+    .field-optional { color: #999; font-size: .75rem; font-weight: normal; }
+
+    @media (max-width: 760px) {
       .content-row { flex-direction: column; }
       .friend-links { width: 100%; }
     }
-    form { margin-bottom: 2rem; }
-    input { width: 100%; padding: .75rem; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; box-sizing: border-box; }
-      .group { margin-bottom: 2rem; }
-    .group-title { font-size: 1.1rem; margin: 0 0 .75rem; color: #444; }
-    mark { background: #ffe58f; color: inherit; padding: 0 .1em; border-radius: 2px; }
-  
-    .site-footer {
-      margin-top: 3rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid #e5e5e5;
-      color: #888;
-      font-size: .85rem;
-      text-align: center;
-      line-height: 1.7;
-    }
-    .site-footer p { margin: 0; }
-  
-    .page-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .5rem; }
-    .page-head h1 { margin: 0; }
-    .nav-actions { position: relative; display: flex; align-items: center; gap: .25rem; flex: none; }
-    .nav-icon-btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 36px; height: 36px; border-radius: 8px;
-      color: #444; text-decoration: none; border: none; background: transparent; cursor: pointer;
-    }
-    .nav-icon-btn:hover { background: rgba(0,0,0,.06); }
-    .nav-icon-btn svg { width: 20px; height: 20px; display: block; }
-    .nav-menu {
-      position: absolute; top: calc(100% + 8px); right: 0; min-width: 220px;
-      background: #fff; border: 1px solid #e5e5e5; border-radius: 10px;
-      box-shadow: 0 8px 24px rgba(0,0,0,.12); padding: .5rem; z-index: 20;
-    }
-    .nav-menu[hidden] { display: none; }
-    .nav-menu-group + .nav-menu-group { margin-top: .5rem; padding-top: .5rem; border-top: 1px solid #eee; }
-    .nav-menu-item { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .35rem .5rem; font-size: .9rem; }
-    .nav-menu-item .label { color: #555; }
-    .nav-menu-social { display: flex; gap: .5rem; padding: .25rem .5rem; }
-    .theme-switch {
-      position: relative; width: 40px; height: 22px; border-radius: 999px;
-      background: #d8d8d8; border: none; cursor: pointer; padding: 0; transition: background .2s;
-    }
-    .theme-switch[aria-checked="true"] { background: #e8a54b; }
-    .theme-switch .thumb {
-      position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%;
-      background: #fff; transition: transform .2s; box-shadow: 0 1px 3px rgba(0,0,0,.25);
-    }
-    .theme-switch[aria-checked="true"] .thumb { transform: translateX(18px); }
-      .nav-link { font-size: 13px; color: #2563eb; text-decoration: none; padding: 0 .4rem; }
-    .nav-link:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
-<div class="page-head">
+  <div class="page-head">
     <h1>卤蛋集团工具游戏集合站</h1>
     <div class="nav-actions">
       <a class="nav-link" href="/leaderboard/">排行榜</a>
-      <a class="nav-icon-btn" href="https://github.com/ludanjituan/games-and-tools" aria-label="github" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+      <a class="nav-icon-btn" href="https://github.com/ludanjituan/games-and-tools" aria-label="github" target="_blank" rel="me noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      </a>
+      <button class="nav-account" id="navAccountBtn" type="button">登录</button>
+      <div class="account-menu" id="accountMenu" hidden>
+        <div class="account-menu-name" id="accountMenuName"></div>
+        <a id="adminLink" href="/admin/" style="display:none">管理后台</a>
+        <button type="button" id="settingsBtn">个人设置</button>
+        <button type="button" id="logoutBtn">退出登录</button>
+      </div>
     </div>
   </div>
+
   <form id="search-form" onsubmit="return false">
     <input name="q" id="q" placeholder="搜索游戏或标签..." />
   </form>
+
   <div class="content-row">
     <div class="main-col">
       {groups.map(section => section.items.length > 0 && (
-  <div class="group" data-group={section.key}>
-    <h2 class="group-title">{section.label}</h2>
-    <div class="grid">
-      {section.items.map(g => (
-        <a class="card" href={`/${g.category ?? 'games'}/${g.slug}/`} data-title={g.title.toLowerCase()} data-tags={g.tags.join(',').toLowerCase()}>
-          <img src={g.cover} alt={g.title} loading="lazy" />
-          <div class="card-body">
-            <h2>{g.title}</h2>
-            <p>{g.description}</p>
-            <div class="tags">{g.tags.map(t => <span class="tag">{t}</span>)}</div>
+        <div class="group" data-group={section.key}>
+          <h2 class="group-title">{section.label}</h2>
+          <div class="grid">
+            {section.items.map(g => (
+              <a class="card" href={`/${g.category ?? 'games'}/${g.slug}/`} data-title={g.title.toLowerCase()} data-tags={g.tags.join(',').toLowerCase()}>
+                <img src={g.cover} alt={g.title} loading="lazy" />
+                <div class="card-body">
+                  <h2>{g.title}</h2>
+                  <p>{g.description}</p>
+                  <div class="tags">{g.tags.map(t => <span class="tag">{t}</span>)}</div>
+                </div>
+              </a>
+            ))}
           </div>
-        </a>
+        </div>
       ))}
+      <p id="empty" style="display:none">没有匹配的内容。</p>
     </div>
-  </div>
-))}
-  <p id="empty" style="display:none">没有匹配的游戏。</p>
-    </div>
+
     <aside class="friend-links">
       <h2>友情链接</h2>
-    <p><a href="http://ludan.zh.kg:45678/" target="_blank" rel="noopener noreferrer">聊天站</a></p>
+      <p><a href="http://ludan.zh.kg:45678/" target="_blank" rel="noopener noreferrer">聊天站</a></p>
     </aside>
   </div>
 
@@ -139,7 +139,55 @@ const groups = [
     <p>Copyright © 2026 卤蛋集团</p>
   </footer>
 
-<script>
+  <div class="auth-modal" id="authModal" hidden>
+    <div class="auth-backdrop" data-close></div>
+    <div class="auth-dialog">
+      <button class="auth-close" type="button" data-close>×</button>
+      <div class="auth-tabs">
+        <button type="button" data-tab="login" class="active">登录</button>
+        <button type="button" data-tab="register">注册</button>
+      </div>
+      <form id="authForm" class="auth-form" autocomplete="off">
+        <label>
+          <span>用户名</span>
+          <input id="authUsername" maxlength="16" autocomplete="username" />
+        </label>
+        <label>
+          <span>密码</span>
+          <input id="authPassword" type="password" minlength="6" autocomplete="current-password" />
+        </label>
+        <label id="authEmailRow" hidden>
+          <span>邮箱 <span class="field-optional">（可选，不验证）</span></span>
+          <input id="authEmail" type="email" maxlength="120" autocomplete="email" placeholder="name@example.com" />
+        </label>
+        <div class="auth-error" id="authError"></div>
+        <button type="submit" id="authSubmit" class="auth-primary">登录</button>
+      </form>
+      <div class="auth-hint">注册后可在任何设备登录，分数同步到排行榜</div>
+    </div>
+  </div>
+
+  <div class="auth-modal" id="settingsModal" hidden>
+    <div class="auth-backdrop" data-close-settings></div>
+    <div class="auth-dialog">
+      <button class="auth-close" type="button" data-close-settings>×</button>
+      <h3 class="auth-title">个人设置</h3>
+      <form id="settingsForm" class="auth-form" autocomplete="off">
+        <label>
+          <span>用户名 <span class="field-optional">（修改后需用新用户名登录）</span></span>
+          <input id="settingsUsername" maxlength="16" autocomplete="username" />
+        </label>
+        <label>
+          <span>邮箱 <span class="field-optional">（可选，不验证）</span></span>
+          <input id="settingsEmail" type="email" maxlength="120" autocomplete="email" placeholder="name@example.com" />
+        </label>
+        <div class="auth-error" id="settingsError"></div>
+        <button type="submit" id="settingsSubmit" class="auth-primary">保存</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
     const input = document.getElementById('q');
     const cards = Array.from(document.querySelectorAll('.card'));
     const groups = Array.from(document.querySelectorAll('.group'));
@@ -200,11 +248,188 @@ const groups = [
     }
 
     if (input) input.addEventListener('input', applyFilter);
-
     const params = new URLSearchParams(location.search);
     const initialQ = params.get('q') || '';
     if (input) input.value = initialQ;
     if (initialQ) applyFilter();
+  </script>
+
+  <script type="module">
+    import {
+      signUp, signIn, signOut,
+      getCurrentUsername, getCurrentProfile,
+      updateUsername, updateContactEmail, isAdmin
+    } from '../lib/supabase.js';
+
+    const accountBtn = document.getElementById('navAccountBtn');
+    const authModal = document.getElementById('authModal');
+    const authForm = document.getElementById('authForm');
+    const authUsername = document.getElementById('authUsername');
+    const authPassword = document.getElementById('authPassword');
+    const authEmailRow = document.getElementById('authEmailRow');
+    const authEmail = document.getElementById('authEmail');
+    const authError = document.getElementById('authError');
+    const authSubmit = document.getElementById('authSubmit');
+
+    const accountMenu = document.getElementById('accountMenu');
+    const accountMenuName = document.getElementById('accountMenuName');
+    const adminLink = document.getElementById('adminLink');
+    const settingsBtn = document.getElementById('settingsBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    const settingsModal = document.getElementById('settingsModal');
+    const settingsForm = document.getElementById('settingsForm');
+    const settingsUsername = document.getElementById('settingsUsername');
+    const settingsEmail = document.getElementById('settingsEmail');
+    const settingsError = document.getElementById('settingsError');
+    const settingsSubmit = document.getElementById('settingsSubmit');
+
+    let authMode = 'login';
+    let currentUser = null;
+
+    async function refreshAuthUI() {
+      try {
+        const name = await getCurrentUsername();
+        if (name) {
+          currentUser = name;
+          accountBtn.textContent = name;
+          const admin = await isAdmin();
+          adminLink.style.display = admin ? '' : 'none';
+        } else {
+          currentUser = null;
+          accountBtn.textContent = '登录';
+          adminLink.style.display = 'none';
+        }
+      } catch (e) {
+        currentUser = null;
+        accountBtn.textContent = '登录';
+        adminLink.style.display = 'none';
+      }
+    }
+
+    function syncAuthMode() {
+      document.querySelectorAll('.auth-tabs button').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === authMode);
+      });
+      authEmailRow.hidden = authMode !== 'register';
+      authSubmit.textContent = authMode === 'login' ? '登录' : '注册';
+      authError.textContent = '';
+    }
+
+    function openAuthModal(mode = 'login') {
+      authMode = mode;
+      authUsername.value = '';
+      authPassword.value = '';
+      authEmail.value = '';
+      syncAuthMode();
+      authModal.hidden = false;
+      setTimeout(() => authUsername.focus(), 50);
+    }
+
+    function closeAuthModal() { authModal.hidden = true; }
+    function closeAccountMenu() { accountMenu.hidden = true; }
+    function closeSettingsModal() { settingsModal.hidden = true; }
+
+    accountMenu?.addEventListener('click', (e) => e.stopPropagation());
+    accountBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (currentUser) {
+        accountMenuName.textContent = '当前：' + currentUser;
+        accountMenu.hidden = !accountMenu.hidden;
+      } else {
+        openAuthModal('login');
+      }
+    });
+
+    document.querySelectorAll('[data-close]').forEach(el => {
+      el.addEventListener('click', closeAuthModal);
+    });
+    document.querySelectorAll('[data-close-settings]').forEach(el => {
+      el.addEventListener('click', closeSettingsModal);
+    });
+
+    document.querySelectorAll('.auth-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        authMode = btn.dataset.tab;
+        syncAuthMode();
+      });
+    });
+
+    authForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      authError.textContent = '';
+      authSubmit.disabled = true;
+      try {
+        const u = authUsername.value.trim();
+        const p = authPassword.value;
+        const em = authEmail.value.trim();
+        if (authMode === 'login') {
+          await signIn(u, p);
+        } else {
+          await signUp(u, p, em);
+        }
+        await refreshAuthUI();
+        closeAuthModal();
+      } catch (err) {
+        authError.textContent = err.message || String(err);
+      } finally {
+        authSubmit.disabled = false;
+      }
+    });
+
+    settingsBtn?.addEventListener('click', async () => {
+      closeAccountMenu();
+      settingsError.textContent = '';
+      settingsSubmit.disabled = true;
+      try {
+        const profile = await getCurrentProfile();
+        settingsUsername.value = profile?.username || '';
+        settingsEmail.value = profile?.contactEmail || '';
+      } catch (e) {
+        settingsUsername.value = currentUser || '';
+        settingsEmail.value = '';
+      } finally {
+        settingsSubmit.disabled = false;
+      }
+      settingsModal.hidden = false;
+      setTimeout(() => settingsUsername.focus(), 50);
+    });
+
+    settingsForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      settingsError.textContent = '';
+      settingsSubmit.disabled = true;
+      try {
+        const oldProfile = await getCurrentProfile();
+        const newName = settingsUsername.value.trim();
+        const newEmail = settingsEmail.value.trim();
+
+        if (newName && newName !== (oldProfile?.username || '')) {
+          await updateUsername(newName);
+        }
+        if (newEmail !== (oldProfile?.contactEmail || '')) {
+          await updateContactEmail(newEmail);
+        }
+        await refreshAuthUI();
+        closeSettingsModal();
+      } catch (err) {
+        settingsError.textContent = err.message || String(err);
+      } finally {
+        settingsSubmit.disabled = false;
+      }
+    });
+
+    logoutBtn?.addEventListener('click', async () => {
+      await signOut();
+      closeAccountMenu();
+      await refreshAuthUI();
+    });
+
+    document.addEventListener('click', () => {
+      closeAccountMenu();
+    });
+
+    refreshAuthUI();
   </script>
 </body>
 </html>

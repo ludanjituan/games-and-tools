@@ -1,0 +1,246 @@
+---
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>管理后台 · 卤蛋集团工具游戏集合站</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; max-width: 1080px; margin: 0 auto; padding: 2rem 1rem; color: #222; }
+    .head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+    h1 { margin: 0; font-size: 1.6rem; }
+    a { color: #2563eb; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button {
+      padding: .45rem .8rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      font-size: .85rem;
+    }
+    button:hover { background: #f5f5f5; }
+    button.danger { border-color: #fca5a5; color: #b91c1c; }
+    button.danger:hover { background: #fef2f2; }
+    .card {
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      background: #fafafa;
+    }
+    .card h2 { margin: 0 0 .75rem; font-size: 1.05rem; }
+    table { width: 100%; border-collapse: collapse; font-size: .88rem; background: #fff; }
+    th, td { padding: .55rem .5rem; border-bottom: 1px solid #eee; text-align: left; vertical-align: middle; }
+    th { color: #666; font-weight: 600; font-size: .82rem; }
+    code { font-size: .78rem; color: #666; }
+    .empty { padding: 1rem; color: #888; text-align: center; }
+    .status { font-size: .85rem; color: #666; margin-left: auto; }
+    .denied { padding: 3rem 1rem; text-align: center; color: #666; line-height: 1.8; }
+  </style>
+</head>
+<body>
+  <div class="head">
+    <h1>管理后台</h1>
+    <div>
+      <span class="status" id="status"></span>
+      <a href="/">← 返回主页</a>
+    </div>
+  </div>
+
+  <div id="denied" class="denied" style="display:none">
+    仅管理员可访问。<br />请先用 <b>ziyaolu</b> 账号登录。
+  </div>
+
+  <div id="panel" style="display:none">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem">
+        <h2 style="margin:0">账户列表</h2>
+        <button id="refreshBtn" type="button">刷新</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>用户名</th>
+            <th>邮箱</th>
+            <th>ID</th>
+            <th>注册时间</th>
+            <th>最后登录</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="userRows"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>分数记录</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>用户</th>
+            <th>游戏</th>
+            <th>分数</th>
+            <th>更新时间</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="scoreRows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script type="module">
+    import {
+      getCurrentUser,
+      isAdmin,
+      adminListUsers,
+      adminListScores,
+      adminDeleteUser,
+      adminDeleteScore
+    } from '../lib/supabase.js';
+
+    const statusEl = document.getElementById('status');
+    const deniedEl = document.getElementById('denied');
+    const panelEl = document.getElementById('panel');
+    const userRows = document.getElementById('userRows');
+    const scoreRows = document.getElementById('scoreRows');
+    const refreshBtn = document.getElementById('refreshBtn');
+
+    let currentUserId = null;
+
+    function fmtTime(t) {
+      if (!t) return '-';
+      const d = new Date(t);
+      return Number.isNaN(d.getTime()) ? '-' : d.toLocaleString();
+    }
+
+    async function loadAll() {
+      statusEl.textContent = '加载中…';
+      try {
+        const users = await adminListUsers();
+        const scores = await adminListScores();
+
+        userRows.innerHTML = '';
+        if (!users.length) {
+          userRows.innerHTML = '<tr><td colspan="6" class="empty">暂无账户</td></tr>';
+        } else {
+          for (const u of users) {
+            const tr = document.createElement('tr');
+
+            const tdName = document.createElement('td');
+            tdName.textContent = u.username || '-';
+            const tdEmail = document.createElement('td');
+            tdEmail.textContent = u.email || '-';
+            const tdId = document.createElement('td');
+            const code = document.createElement('code');
+            code.textContent = String(u.id).slice(0, 8);
+            tdId.appendChild(code);
+            const tdCreated = document.createElement('td');
+            tdCreated.textContent = fmtTime(u.created_at);
+            const tdLast = document.createElement('td');
+            tdLast.textContent = fmtTime(u.last_sign_in_at);
+            const tdAction = document.createElement('td');
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'danger';
+            delBtn.textContent = '删除账户';
+            if (u.id === currentUserId) {
+              delBtn.disabled = true;
+              delBtn.textContent = '当前账号';
+            } else {
+              delBtn.addEventListener('click', async () => {
+                if (!confirm('确定删除账户 ' + (u.username || u.email) + '？此操作不可恢复。')) return;
+                try {
+                  await adminDeleteUser(u.id);
+                  await loadAll();
+                } catch (err) {
+                  alert(err.message || String(err));
+                }
+              });
+            }
+            tdAction.appendChild(delBtn);
+
+            tr.append(tdName, tdEmail, tdId, tdCreated, tdLast, tdAction);
+            userRows.appendChild(tr);
+          }
+        }
+
+        scoreRows.innerHTML = '';
+        if (!scores.length) {
+          scoreRows.innerHTML = '<tr><td colspan="5" class="empty">暂无分数记录</td></tr>';
+        } else {
+          for (const s of scores) {
+            const tr = document.createElement('tr');
+
+            const tdUser = document.createElement('td');
+            tdUser.textContent = s.username || ('玩家 #' + String(s.user_id).slice(0, 8));
+            const tdGame = document.createElement('td');
+            tdGame.textContent = s.game_slug;
+            const tdScore = document.createElement('td');
+            tdScore.textContent = String(s.score);
+            const tdTime = document.createElement('td');
+            tdTime.textContent = fmtTime(s.updated_at);
+            const tdAction = document.createElement('td');
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'danger';
+            delBtn.textContent = '删除分数';
+            delBtn.addEventListener('click', async () => {
+              if (!confirm('确定删除这条分数记录？')) return;
+              try {
+                await adminDeleteScore(s.id);
+                await loadAll();
+              } catch (err) {
+                alert(err.message || String(err));
+              }
+            });
+            tdAction.appendChild(delBtn);
+
+            tr.append(tdUser, tdGame, tdScore, tdTime, tdAction);
+            scoreRows.appendChild(tr);
+          }
+        }
+
+        statusEl.textContent = '共 ' + users.length + ' 个账户';
+      } catch (err) {
+        statusEl.textContent = '';
+        if (/forbidden/i.test(String(err?.message || err))) {
+          deniedEl.style.display = '';
+          panelEl.style.display = 'none';
+        } else {
+          alert(err.message || String(err));
+        }
+      }
+    }
+
+    async function init() {
+      const user = await getCurrentUser();
+      if (!user) {
+        deniedEl.style.display = '';
+        panelEl.style.display = 'none';
+        return;
+      }
+      currentUserId = user.id;
+      const admin = await isAdmin();
+      if (!admin) {
+        deniedEl.style.display = '';
+        panelEl.style.display = 'none';
+        return;
+      }
+      deniedEl.style.display = 'none';
+      panelEl.style.display = '';
+      await loadAll();
+    }
+
+    refreshBtn.addEventListener('click', loadAll);
+    init();
+  </script>
+</body>
+</html>
