@@ -149,8 +149,8 @@ const groups = [
       </div>
       <form id="authForm" class="auth-form" autocomplete="off">
         <label>
-          <span>用户名</span>
-          <input id="authUsername" maxlength="16" autocomplete="username" />
+          <span id="authIdentifierLabel">邮箱/用户名</span>
+          <input id="authUsername" maxlength="120" autocomplete="username" placeholder="用户名或绑定的邮箱" />
         </label>
         <label>
           <span>密码</span>
@@ -311,8 +311,15 @@ const groups = [
       document.querySelectorAll('.auth-tabs button').forEach(b => {
         b.classList.toggle('active', b.dataset.tab === authMode);
       });
-      authEmailRow.hidden = authMode !== 'register';
-      authSubmit.textContent = authMode === 'login' ? '登录' : '注册';
+      const isRegister = authMode === 'register';
+      const label = document.getElementById('authIdentifierLabel');
+      if (label) label.textContent = isRegister ? '用户名' : '邮箱/用户名';
+      if (authUsername) {
+        authUsername.placeholder = isRegister ? '用于登录的用户名（最多16字符）' : '用户名或绑定的邮箱';
+        authUsername.maxLength = isRegister ? 16 : 120;
+      }
+      authEmailRow.hidden = !isRegister;
+      authSubmit.textContent = isRegister ? '注册' : '登录';
       authError.textContent = '';
     }
 

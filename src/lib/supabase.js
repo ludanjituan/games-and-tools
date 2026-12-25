@@ -58,13 +58,31 @@ export async function signUp(username, password, contactEmail) {
   return res;
 }
 
-export async function signIn(username, password) {
+export async function signIn(identifier, password) {
   const supa = getSupabase();
   if (!supa) throw new Error('Supabase 未配置');
-  const name = String(username || '').trim();
-  if (!name) throw new Error('请输入用户名');
+  const raw = String(identifier || '').trim();
+  if (!raw) throw new Error('请输入用户名或邮箱');
+
+  let loginEmail = null;
+
+  if (raw.toLowerCase().endsWith('@ludan.local')) {
+    loginEmail = raw.toLowerCase();
+  } else {
+    const { data: resolved, error: rpcErr } = await supa.rpc('resolve_login_email', {
+      p_identifier: raw
+    });
+    if (!rpcErr && resolved) {
+      loginEmail = resolved;
+    } else if (!raw.includes('@')) {
+      loginEmail = usernameToEmail(raw);
+    } else {
+      throw new Error('用户名或密码错误');
+    }
+  }
+
   const { data, error } = await supa.auth.signInWithPassword({
-    email: usernameToEmail(name),
+    email: loginEmail,
     password
   });
   if (error) {
