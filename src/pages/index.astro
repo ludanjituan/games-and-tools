@@ -82,6 +82,7 @@ const groups = [
       .content-row { flex-direction: column; }
       .friend-links { width: 100%; }
     }
+      #authEmailRow[hidden] { display: none !important; }
   </style>
 </head>
 <body>
@@ -318,7 +319,10 @@ const groups = [
         authUsername.placeholder = isRegister ? '用于登录的用户名（最多16字符）' : '用户名或绑定的邮箱';
         authUsername.maxLength = isRegister ? 16 : 120;
       }
-      authEmailRow.hidden = !isRegister;
+      if (authEmailRow) {
+        authEmailRow.hidden = !isRegister;
+        authEmailRow.style.display = isRegister ? '' : 'none';
+      }
       authSubmit.textContent = isRegister ? '注册' : '登录';
       authError.textContent = '';
     }
