@@ -11,9 +11,17 @@
     "type": "web",
     "playUrl": "/play/snake-egg/index.html",
     "cover": "/covers/snake-egg.svg",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "updated": "2026-12-26",
     "changelog": [
+      {
+        "version": "1.1.1",
+        "date": "2026-12-26",
+        "changes": [
+          "戴墨镜期间每 0.2 秒自动获得 长度/10 分（小数累积）",
+          "自动加分同样会提升移动速度"
+        ]
+      },
       {
         "version": "1.1.0",
         "date": "2026-12-26",

@@ -206,6 +206,8 @@
   let nextDir = { x: 1, y: 0 };
   let food = null;
   let hasShades = false;
+  let shadesAcc = 0;
+  let shadesScoreAcc = 0;
   let score = 0;
   let best = 0;
 
@@ -334,6 +336,8 @@
     score = 0;
     scoreEl.textContent = '0';
     hasShades = false;
+    shadesAcc = 0;
+    shadesScoreAcc = 0;
     updateShadesUI();
     tickMs = BASE_TICK;
     acc = 0;
@@ -385,6 +389,8 @@
 
   function consumeShades(head) {
     hasShades = false;
+    shadesAcc = 0;
+    shadesScoreAcc = 0;
     updateShadesUI();
     shake = Math.max(shake, 12);
     burst(head.x, head.y);
@@ -438,6 +444,8 @@
       popups.push({ x: food.x, y: food.y, text: isShadesEgg ? '+20 墨镜' : '+10', life: 1 });
       if (isShadesEgg) {
         hasShades = true;
+        shadesAcc = 0;
+        shadesScoreAcc = 0;
         updateShadesUI();
       }
       shake = 6;
@@ -769,6 +777,23 @@
         step();
       }
       if (state !== 'playing') acc = 0;
+
+      if (state === 'playing' && hasShades) {
+        shadesAcc += dt;
+        while (shadesAcc >= 200) {
+          shadesAcc -= 200;
+          shadesScoreAcc += snake.length / 10;
+          const add = Math.floor(shadesScoreAcc);
+          if (add > 0) {
+            shadesScoreAcc -= add;
+            score += add;
+            scoreEl.textContent = String(score);
+            tickMs = Math.max(MIN_TICK, BASE_TICK - Math.floor(score / 10) * 4);
+          }
+        }
+      } else {
+        shadesAcc = 0;
+      }
     }
 
     foodAnim += dt / 1000;
