@@ -110,7 +110,28 @@
   .key.empty { visibility: hidden; pointer-events: none; }
 
   .hint { text-align: center; font-size: 11px; opacity: .4; letter-spacing: .5px; }
-</style>
+  .dpad {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 3px;
+    min-height: 50px;
+  }
+  .dpad button {
+    border-radius: 7px;
+    border: 1px solid rgba(255,255,255,.08);
+    background: rgba(255,255,255,.055);
+    color: #f5e6d3;
+    font-size: 13px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+  }
+  .dpad button:active { transform: scale(.95); }
+  </style>
 </head>
 <body>
 <div class="calc">
@@ -160,18 +181,18 @@
     [
       { main: '2ndf', cls: 'fn active-toggle', action: act(() => { shift = !shift; alpha = false; }) },
       { main: 'alpha', cls: 'fn', action: act(() => { alpha = !alpha; shift = false; }) },
-      { main: '↕', shift: '历史', cls: 'fn', action: act(() => historyCycle()), shiftAction: act(() => historyCycle()) },
-      { main: '←', cls: 'fn', action: act(() => moveCursor(-1)) },
-      { main: '→', cls: 'fn', action: act(() => moveCursor(1)) },
-      { main: 'mode', shift: 'clr', cls: 'fn', action: act(() => { insert(''); }), shiftAction: act(() => clearAll()) }
+      { type: 'dpad' },
+      { main: 'mode', shift: 'clr', cls: 'fn', action: act(() => { insert(''); }), shiftAction: act(() => clearAll()) },
+      { main: '', cls: 'empty' },
+      { main: '', cls: 'empty' }
     ],
     [
       { main: 'x⁻¹', shift: 'x!', cls: 'fn', action: ins('^-1'), shiftAction: ins('!') },
       { main: 'nCr', shift: 'nPr', cls: 'fn', action: ins('nCr('), shiftAction: ins('nPr(') },
       { main: '', cls: 'empty' },
+      { main: '', cls: 'empty' },
       { main: 'Pol', shift: 'Rec', cls: 'fn', action: X, shiftAction: X },
-      { main: 'x³', shift: '∛', cls: 'fn', action: ins('^3'), shiftAction: ins('cbrt(') },
-      { main: '', cls: 'empty' }
+      { main: 'x³', shift: '∛', cls: 'fn', action: ins('^3'), shiftAction: ins('cbrt(') }
     ],
     [
       { main: 'ab/c', shift: 'd/c', cls: 'fn', action: act(() => toggleFrac()), shiftAction: act(() => toggleFrac()) },
@@ -243,6 +264,26 @@
 
       for (const k of row) {
         if (isNumSection && k.cls === 'empty') continue;
+
+        if (k.type === 'dpad') {
+          const dpad = document.createElement('div');
+          dpad.className = 'dpad';
+          const defs = [
+            { text: '↑', fn: () => historyStep(-1) },
+            { text: '←', fn: () => moveCursor(-1) },
+            { text: '↓', fn: () => historyStep(1) },
+            { text: '→', fn: () => moveCursor(1) }
+          ];
+          for (const d of defs) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = d.text;
+            b.addEventListener('click', d.fn);
+            dpad.appendChild(b);
+          }
+          target.appendChild(dpad);
+          continue;
+        }
 
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -747,6 +788,22 @@
     expr = '';
     cursor = 0;
     lastResultStr = '';
+    justEvaluated = false;
+    update();
+  }
+
+  function historyStep(dir) {
+    if (!history.length) return;
+    if (historyPos === -1) historyPos = history.length;
+    historyPos += dir;
+    if (historyPos < 0) historyPos = 0;
+    if (historyPos >= history.length) {
+      historyPos = -1;
+      expr = '';
+    } else {
+      expr = history[historyPos];
+    }
+    cursor = expr.length;
     justEvaluated = false;
     update();
   }
