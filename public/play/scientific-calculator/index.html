@@ -224,71 +224,113 @@
 
   function renderKeys() {
     keysEl.innerHTML = '';
+    const mode = shift ? 'shift' : alpha ? 'alpha' : 'normal';
+
     for (const row of keys) {
       for (const k of row) {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'key ' + (k.cls || '');
+
         if (k.main === '' && k.cls === 'empty') {
           btn.classList.add('empty');
           keysEl.appendChild(btn);
           continue;
         }
 
+        const isToggle = k.main === '2ndf' || k.main === 'alpha';
+        let mainText = k.main;
         let subText = '';
-        let active = false;
-        if (shift) {
+        let disabled = false;
+
+        if (isToggle) {
+          mainText = k.main;
+          if (k.main === '2ndf' && shift) btn.classList.add('active');
+          if (k.main === 'alpha' && alpha) btn.classList.add('active');
+        } else if (mode === 'shift') {
           if ('shiftAction' in k) {
-            subText = k.shiftAction === X ? '🚫' : (k.shift || '');
-            active = true;
+            if (k.shiftAction === X) {
+              mainText = '🚫';
+              disabled = true;
+            } else {
+              mainText = k.shift || k.main;
+            }
+          } else {
+            mainText = '🚫';
+            disabled = true;
           }
-        } else if (alpha) {
+        } else if (mode === 'alpha') {
           if ('alphaAction' in k) {
-            subText = k.alphaAction === X ? '🚫' : (k.alpha || '');
-            active = true;
+            if (k.alphaAction === X) {
+              mainText = '🚫';
+              disabled = true;
+            } else {
+              mainText = k.alpha || k.main;
+            }
+          } else {
+            mainText = '🚫';
+            disabled = true;
           }
         } else {
-          if ('shiftAction' in k && k.shift) subText = k.shift;
-          else if ('alphaAction' in k && k.alpha) subText = k.alpha;
+          if (k.action === X) {
+            mainText = '🚫';
+            disabled = true;
+          } else {
+            mainText = k.main;
+          }
+          if ('shiftAction' in k && k.shift) {
+            subText = k.shiftAction === X ? '🚫' : k.shift;
+          } else if ('alphaAction' in k && k.alpha) {
+            subText = k.alphaAction === X ? '🚫' : k.alpha;
+          }
         }
 
-        const mainText = k.main;
         if (subText) {
           const sub = document.createElement('span');
           sub.className = 'sub';
           sub.textContent = subText;
           btn.appendChild(sub);
         }
+
         const main = document.createElement('span');
         main.className = 'main';
-        main.textContent = mainText === '🚫' ? '🚫' : mainText;
+        main.textContent = mainText;
         if (mainText === '🚫') main.classList.add('emoji');
         btn.appendChild(main);
 
-        if (k.main === '2ndf' && shift) btn.classList.add('active');
-        if (k.main === 'alpha' && alpha) btn.classList.add('active');
+        if (disabled) {
+          btn.classList.add('disabled');
+          btn.disabled = true;
+        }
 
         btn.addEventListener('click', () => {
-          if (k.main === '2ndf') { shift = !shift; alpha = false; renderKeys(); return; }
-          if (k.main === 'alpha') { alpha = !alpha; shift = false; renderKeys(); return; }
+          if (isToggle) {
+            if (k.main === '2ndf') {
+              shift = !shift;
+              alpha = false;
+            } else {
+              alpha = !alpha;
+              shift = false;
+            }
+            renderKeys();
+            return;
+          }
 
-          const modeShift = shift;
-          const modeAlpha = alpha;
+          const currentMode = shift ? 'shift' : alpha ? 'alpha' : 'normal';
           shift = false;
           alpha = false;
 
           let action = k.action;
-          if (modeShift && 'shiftAction' in k) action = k.shiftAction;
-          else if (modeAlpha && 'alphaAction' in k) action = k.alphaAction;
+          if (currentMode === 'shift') action = k.shiftAction;
+          else if (currentMode === 'alpha') action = k.alphaAction;
 
-          if (action === X) {
+          if (action === X || !action) {
             renderKeys();
             return;
           }
-          if (action) {
-            if (action.type === 'ins') insert(action.text);
-            else if (action.type === 'act') action.fn();
-          }
+
+          if (action.type === 'ins') insert(action.text);
+          else if (action.type === 'act') action.fn();
           renderKeys();
         });
 
