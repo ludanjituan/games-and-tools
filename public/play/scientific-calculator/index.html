@@ -131,7 +131,10 @@
     opacity: .38;
     letter-spacing: 1px;
   }
-</style>
+  .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 2px; font-size: .82em; line-height: 1.15; }
+  .frac .num { border-bottom: 1px solid currentColor; padding: 0 4px; }
+  .frac .den { padding: 0 4px; }
+  </style>
 </head>
 <body>
 <div class="calc">
@@ -191,7 +194,7 @@
     <button class="eq" data-action="eq">=</button>
   </div>
 
-  <div class="hint">支持键盘输入 · Enter 计算 · Delete 清空 · ans 上一结果 · logN 任意底数</div>
+  <div class="hint">支持键盘输入 · Enter 计算 · Delete 清空 · ans 上一结果 · logN 任意底数 · frac(a,b) 分数</div>
 </div>
 
 <script>
@@ -210,6 +213,18 @@
   let ans = 0;
 
   function normalize(raw) {
+    // frac(a,b) 或 frac(a,b,c)
+    while (/frac\(/i.test(raw)) {
+      const next = raw.replace(/frac\(([^()]*)\)/i, (all, inner) => {
+        const parts = inner.split(",").map(x => x.trim());
+        if (parts.length === 2 && parts[0] && parts[1]) return "((" + parts[0] + ")/(" + parts[1] + "))";
+        if (parts.length === 3 && parts[0] && parts[1] && parts[2]) return "((" + parts[0] + ")+(" + parts[1] + ")/(" + parts[2] + "))";
+        return all;
+      });
+      if (next === raw) break;
+      raw = next;
+    }
+
     let s = raw.toLowerCase();
     s = s.replace(/lg/g, 'log');
     s = s.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
@@ -384,6 +399,12 @@
 
   function renderMathHTML(s) {
     let t = escapeHTML(s);
+    t = t.replace(/frac\(([^()]*)\)/gi, (all, inner) => {
+      const parts = inner.split(",").map(x => x.trim());
+      if (parts.length === 2) return '<span class="frac"><span class="num">' + parts[0] + '</span><span class="den">' + parts[1] + '</span></span>';
+      if (parts.length === 3) return parts[0] + '<span class="frac"><span class="num">' + parts[1] + '</span><span class="den">' + parts[2] + '</span></span>';
+      return all;
+    });
     t = t.replace(/(\d(?:[.,]\d+)?)×10\^(-?\d+)/g, '$1×10<sup>$2</sup>');
     t = t.replace(/\^(-?\d+)/g, '<sup>$1</sup>');
     return t;
@@ -492,6 +513,7 @@
     const k = e.key;
     if (/^[0-9]$/.test(k)) { e.preventDefault(); insert(k); }
     else if (k === '.') { e.preventDefault(); insert('.'); }
+    else if (k === ',') { e.preventDefault(); insert(','); }
     else if (k === '+') { e.preventDefault(); insert('+'); }
     else if (k === '-') { e.preventDefault(); insert('-'); }
     else if (k === '*') { e.preventDefault(); insert('×'); }

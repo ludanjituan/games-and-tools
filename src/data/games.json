@@ -55,9 +55,18 @@
     "type": "web",
     "playUrl": "/play/scientific-calculator/index.html",
     "cover": "/covers/scientific-calculator.svg",
-    "version": "1.0.6",
-    "updated": "2026-12-19",
+    "version": "1.0.7",
+    "updated": "2026-12-26",
     "changelog": [
+      {
+        "version": "1.0.7",
+        "date": "2026-12-26",
+        "changes": [
+          "支持 frac(a,b) 与 frac(a,b,c) 分数输入",
+          "括号闭合后表达式自动渲染为上下分式",
+          "键盘支持逗号输入"
+        ]
+      },
       {
         "version": "1.0.6",
         "date": "2026-12-19",
