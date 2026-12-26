@@ -173,6 +173,10 @@ export async function loadScore(gameSlug) {
 }
 
 export async function saveScore(gameSlug, score) {
+  if (import.meta.env.DEV) {
+    console.debug('[dev] 跳过上传分数', gameSlug, score);
+    return false;
+  }
   const supa = getSupabase();
   const user = await getCurrentUser();
   if (!supa || !user) return false;

@@ -536,7 +536,11 @@
   }, { passive: true });
 
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden && state === 'playing') togglePause();
+    if (document.hidden && state === 'playing') {
+      const currentBest = Math.max(best, score);
+      getGameCloudReady().then(c => c?.saveBestScore?.('snake-egg', currentBest));
+      togglePause();
+    }
   });
 
   function lerp(a, b, t) { return a + (b - a) * t; }
