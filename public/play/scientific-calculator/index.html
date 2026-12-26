@@ -14,189 +14,110 @@
     min-height: 100vh;
     display: flex;
     justify-content: center;
-    padding: 18px 14px;
+    padding: 14px 12px;
     -webkit-tap-highlight-color: transparent;
   }
-  .calc {
-    width: min(100%, 440px);
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .title {
-    font-weight: 800;
-    color: #ffe3b0;
-    letter-spacing: 1px;
-    font-size: 18px;
-  }
-  .top-actions { display: flex; gap: 8px; }
+  .calc { width: min(100%, 500px); display: flex; flex-direction: column; gap: 10px; }
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  .title { font-weight: 800; color: #ffe3b0; letter-spacing: 1px; font-size: 17px; }
   .angle {
     border: 1px solid rgba(255,255,255,.14);
     background: rgba(255,255,255,.06);
     color: #ffd58a;
     border-radius: 999px;
-    padding: 6px 12px;
+    padding: 5px 12px;
     font-size: 12px;
     font-weight: 700;
-    letter-spacing: 1px;
     cursor: pointer;
   }
   .display {
     background: #120d09;
     border: 1px solid rgba(255,255,255,.08);
-    border-radius: 18px;
-    padding: 16px 18px 12px;
+    border-radius: 16px;
+    padding: 12px 14px 8px;
     box-shadow: inset 0 2px 14px rgba(0,0,0,.5);
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    min-height: 112px;
+    gap: 4px;
+    min-height: 98px;
   }
   .expr {
-    font-size: 18px;
+    font-size: 17px;
     color: #c9b79c;
     text-align: right;
     white-space: nowrap;
     overflow-x: auto;
-    overflow-y: hidden;
     min-height: 26px;
     line-height: 26px;
     scrollbar-width: none;
+    font-family: "Cambria Math", "Times New Roman", serif;
   }
   .expr::-webkit-scrollbar { display: none; }
   .result {
-    font-size: 38px;
+    font-size: 32px;
     font-weight: 800;
     color: #ffd58a;
     text-align: right;
     line-height: 1.1;
+    min-height: 38px;
     word-break: break-all;
-    min-height: 44px;
     font-variant-numeric: tabular-nums;
   }
-  .result sup { font-size: .55em; vertical-align: super; line-height: 0; }
-  .expr sup { font-size: .7em; vertical-align: super; line-height: 0; }
-  .result.error { color: #ff8a7a; font-size: 24px; }
-  .keys {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 9px;
-  }
-  .keys button {
-    height: 46px;
-    border-radius: 13px;
-    border: 1px solid rgba(255,255,255,.08);
-    background: rgba(255,255,255,.06);
-    color: #f5e6d3;
-    font-size: 17px;
-    font-family: inherit;
-    cursor: pointer;
-    transition: transform .08s ease, background .15s ease;
-    user-select: none;
-    touch-action: manipulation;
-  }
-  .keys button:active { transform: scale(.95); }
-  .keys .fn {
-    background: rgba(255,255,255,.04);
-    color: #d8c7ae;
-    font-size: 14px;
-  }
-  .keys .op {
-    background: rgba(232,165,75,.16);
-    color: #ffd58a;
-    border-color: rgba(232,165,75,.25);
-    font-size: 19px;
-  }
-  .keys .num {
-    background: rgba(255,255,255,.09);
-    font-size: 19px;
-    font-weight: 600;
-  }
-  .keys .eq {
-    background: linear-gradient(180deg, #ffd58a, #e8a54b);
-    color: #2a1608;
-    border: none;
-    font-weight: 800;
-    font-size: 21px;
-    box-shadow: 0 6px 18px rgba(232,165,75,.28);
-  }
-  .hint {
-    text-align: center;
-    font-size: 12px;
-    opacity: .38;
-    letter-spacing: 1px;
-  }
-  .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 2px; font-size: .82em; line-height: 1.15; }
+  .result.error { color: #ff8a7a; font-size: 20px; }
+  .expr sup, .result sup { font-size: .6em; vertical-align: super; line-height: 0; }
+  .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 2px; font-size: .82em; line-height: 1.1; }
   .frac .num { border-bottom: 1px solid currentColor; padding: 0 4px; }
   .frac .den { padding: 0 4px; }
-  </style>
+  .cursor { display: inline-block; width: 2px; height: 1.05em; background: #ffd58a; vertical-align: -0.15em; margin: 0 1px; animation: blink 1s step-end infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .keys { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .key {
+    position: relative;
+    min-height: 50px;
+    border-radius: 11px;
+    border: 1px solid rgba(255,255,255,.08);
+    background: rgba(255,255,255,.055);
+    color: #f5e6d3;
+    font-family: inherit;
+    cursor: pointer;
+    padding: 3px 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    user-select: none;
+    touch-action: manipulation;
+    transition: transform .07s ease, background .15s ease;
+  }
+  .key:active { transform: scale(.96); }
+  .key .sub { font-size: 9px; line-height: 1.05; color: #e8a54b; opacity: .95; min-height: 11px; }
+  .key .main { font-size: 15px; line-height: 1.05; }
+  .key .main.emoji { font-size: 16px; }
+  .key.num .main { font-size: 18px; font-weight: 600; }
+  .key.op { background: rgba(232,165,75,.15); color: #ffd58a; border-color: rgba(232,165,75,.22); }
+  .key.eq { background: linear-gradient(180deg, #ffd58a, #e8a54b); color: #2a1608; border: none; font-weight: 800; }
+  .key.fn .main { font-size: 13px; }
+  .key.active { background: rgba(232,165,75,.3); border-color: #e8a54b; }
+  .key.disabled { opacity: .55; }
+  .key.empty { visibility: hidden; pointer-events: none; }
+
+  .hint { text-align: center; font-size: 11px; opacity: .4; letter-spacing: .5px; }
+</style>
 </head>
 <body>
 <div class="calc">
-    <div class="top">
+  <div class="top">
     <div class="title">🧮 科学计算器</div>
-    <div class="top-actions">
-      <button class="angle" id="fracBtn" type="button">frac</button>
-      <button class="angle" id="commaBtn" type="button">,</button>
-      <button class="angle" id="ansBtn">Ans</button>
-      <button class="angle" id="angleBtn">角度：RAD</button>
-    </div>
+    <button class="angle" id="angleBtn" type="button">角度：RAD</button>
   </div>
-
   <div class="display">
     <div class="expr" id="exprLine">0</div>
     <div class="result" id="resultLine">0</div>
   </div>
-
-  <div class="keys">
-    <button class="fn" data-insert="sin(">sin</button>
-    <button class="fn" data-insert="cos(">cos</button>
-    <button class="fn" data-insert="tan(">tan</button>
-    <button class="fn" data-insert="ln(">ln</button>
-    <button class="fn" data-insert="lg(">lg</button>
-    <button class="fn" data-insert="log2(">log₂</button>
-    <button class="fn" data-insert="log">logₙ</button>
-    <button class="fn" data-insert="asin(">asin</button>
-    <button class="fn" data-insert="acos(">acos</button>
-    <button class="fn" data-insert="atan(">atan</button>
-
-    <button class="fn" data-action="ac">AC</button>
-    <button class="fn" data-insert="(">(</button>
-    <button class="fn" data-insert=")">)</button>
-    <button class="op" data-insert="÷">÷</button>
-    <button class="op" data-insert="×">×</button>
-
-    <button class="num" data-insert="7">7</button>
-    <button class="num" data-insert="8">8</button>
-    <button class="num" data-insert="9">9</button>
-    <button class="op" data-insert="-">−</button>
-    <button class="op" data-insert="+">+</button>
-
-    <button class="num" data-insert="4">4</button>
-    <button class="num" data-insert="5">5</button>
-    <button class="num" data-insert="6">6</button>
-    <button class="fn" data-insert="√(">√</button>
-    <button class="fn" data-insert="²">x²</button>
-
-    <button class="num" data-insert="1">1</button>
-    <button class="num" data-insert="2">2</button>
-    <button class="num" data-insert="3">3</button>
-    <button class="fn" data-insert="π">π</button>
-    <button class="fn" data-insert="e">e</button>
-
-    <button class="num" data-insert="0">0</button>
-    <button class="num" data-insert=".">.</button>
-    <button class="fn" data-insert="^">xʸ</button>
-    <button class="fn" data-action="back">⌫</button>
-    <button class="eq" data-action="eq">=</button>
-  </div>
-
-  <div class="hint">支持键盘输入 · Enter 计算 · Delete 清空 · ans 上一结果 · logN 任意底数 · frac(a,b) 或 frac(a,b,c)</div>
+  <div class="keys" id="keys"></div>
+  <div class="hint">Shift / Alpha 切换功能 · 左右键移光标 · 上下键历史 · 🚫 开发中</div>
 </div>
 
 <script>
@@ -206,52 +127,265 @@
   const exprLine = document.getElementById('exprLine');
   const resultLine = document.getElementById('resultLine');
   const angleBtn = document.getElementById('angleBtn');
-  const ansBtn = document.getElementById('ansBtn');
-  const fracBtn = document.getElementById('fracBtn');
-  const commaBtn = document.getElementById('commaBtn');
+  const keysEl = document.getElementById('keys');
 
   let expr = '';
+  let cursor = 0;
   let lastResultStr = '';
   let justEvaluated = false;
   let deg = false;
+  let shift = false;
+  let alpha = false;
   let ans = 0;
+  let history = [];
+  let historyPos = -1;
+  let fracDisplay = false;
+  let fracMode = 'ab/c';
+
+  const X = null; // 未实现
+
+  function ins(text) { return { type: 'ins', text }; }
+  function act(fn) { return { type: 'act', fn }; }
+
+  const keys = [
+    [
+      { main: '2ndf', cls: 'fn active-toggle', action: act(() => { shift = !shift; alpha = false; }) },
+      { main: 'alpha', cls: 'fn', action: act(() => { alpha = !alpha; shift = false; }) },
+      { main: '↕', shift: '历史', cls: 'fn', action: act(() => historyCycle()), shiftAction: act(() => historyCycle()) },
+      { main: '←', cls: 'fn', action: act(() => moveCursor(-1)) },
+      { main: '→', cls: 'fn', action: act(() => moveCursor(1)) },
+      { main: 'mode', shift: 'clr', cls: 'fn', action: act(() => { insert(''); }), shiftAction: act(() => clearAll()) }
+    ],
+    [
+      { main: 'x⁻¹', shift: 'x!', cls: 'fn', action: ins('^-1'), shiftAction: ins('!') },
+      { main: 'nCr', shift: 'nPr', cls: 'fn', action: ins('nCr('), shiftAction: ins('nPr(') },
+      { main: 'logₙ', cls: 'fn', action: ins('log') },
+      { main: 'Pol', shift: 'Rec', cls: 'fn', action: X, shiftAction: X },
+      { main: 'x³', shift: '∛', cls: 'fn', action: ins('^3'), shiftAction: ins('cbrt(') },
+      { main: '', cls: 'empty' }
+    ],
+    [
+      { main: 'ab/c', shift: 'd/c', cls: 'fn', action: act(() => toggleFrac()), shiftAction: act(() => toggleFrac()) },
+      { main: '√', shift: 'x²', cls: 'fn', action: ins('√('), shiftAction: ins('^2') },
+      { main: '^', shift: 'ˣ√', cls: 'fn', action: ins('^'), shiftAction: ins('root(') },
+      { main: 'lg', cls: 'fn', action: ins('lg(') },
+      { main: 'ln', shift: 'eˣ', alpha: 'e', cls: 'fn', action: ins('ln('), shiftAction: ins('exp('), alphaAction: ins('e') },
+      { main: '', cls: 'empty' }
+    ],
+    [
+      { main: '(-)', alpha: 'a', cls: 'fn', action: ins('-'), alphaAction: X },
+      { main: '°′″', alpha: 'b', cls: 'fn', action: X, alphaAction: X },
+      { main: 'hyp', alpha: 'c', cls: 'fn', action: X, alphaAction: X },
+      { main: 'sin', shift: 'asin', alpha: 'd', cls: 'fn', action: ins('sin('), shiftAction: ins('asin('), alphaAction: X },
+      { main: 'cos', shift: 'acos', alpha: 'e', cls: 'fn', action: ins('cos('), shiftAction: ins('acos('), alphaAction: X },
+      { main: 'tan', shift: 'atan', alpha: 'f', cls: 'fn', action: ins('tan('), shiftAction: ins('atan('), alphaAction: X }
+    ],
+    [
+      { main: 'RCL', shift: 'STO', cls: 'fn', action: X, shiftAction: X },
+      { main: 'ENG', shift: '←', cls: 'fn', action: X, shiftAction: act(() => moveCursor(-1)) },
+      { main: '(', alpha: 'x', cls: 'fn', action: ins('('), alphaAction: X },
+      { main: ')', alpha: 'y', cls: 'fn', action: ins(')'), alphaAction: X },
+      { main: ',', cls: 'fn', action: ins(',') },
+      { main: 'M+', shift: 'M-', alpha: 'M', cls: 'fn', action: X, shiftAction: X, alphaAction: X }
+    ],
+    [
+      { main: '7', cls: 'num', action: ins('7') },
+      { main: '8', cls: 'num', action: ins('8') },
+      { main: '9', cls: 'num', action: ins('9') },
+      { main: 'DEL', shift: 'INS', cls: 'fn', action: act(() => backspace()), shiftAction: X },
+      { main: 'AC', cls: 'fn', action: act(() => clearAll()) },
+      { main: '', cls: 'empty' }
+    ],
+    [
+      { main: '4', cls: 'num', action: ins('4') },
+      { main: '5', cls: 'num', action: ins('5') },
+      { main: '6', cls: 'num', action: ins('6') },
+      { main: '×', cls: 'op', action: ins('×') },
+      { main: '÷', cls: 'op', action: ins('÷') },
+      { main: '', cls: 'empty' }
+    ],
+    [
+      { main: '1', cls: 'num', action: ins('1') },
+      { main: '2', cls: 'num', action: ins('2') },
+      { main: '3', cls: 'num', action: ins('3') },
+      { main: '+', cls: 'op', action: ins('+') },
+      { main: '-', cls: 'op', action: ins('-') },
+      { main: '', cls: 'empty' }
+    ],
+    [
+      { main: '0', shift: 'Rnd', cls: 'num', action: ins('0'), shiftAction: X },
+      { main: '.', shift: 'Ran#', cls: 'num', action: ins('.'), shiftAction: ins('rand()') },
+      { main: '×10ˣ', shift: 'π', cls: 'fn', action: ins('×10^'), shiftAction: ins('π') },
+      { main: 'Ans', shift: 'DEG/RAD', cls: 'fn', action: ins('ans'), shiftAction: act(() => toggleDeg()) },
+      { main: '=', shift: '%', alpha: 'mod', cls: 'eq', action: act(() => doEquals()), shiftAction: ins('%'), alphaAction: ins('mod(') },
+      { main: '', cls: 'empty' }
+    ]
+  ];
+
+  function renderKeys() {
+    keysEl.innerHTML = '';
+    for (const row of keys) {
+      for (const k of row) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'key ' + (k.cls || '');
+        if (k.main === '' && k.cls === 'empty') {
+          btn.classList.add('empty');
+          keysEl.appendChild(btn);
+          continue;
+        }
+
+        let subText = '';
+        let active = false;
+        if (shift) {
+          if ('shiftAction' in k) {
+            subText = k.shiftAction === X ? '🚫' : (k.shift || '');
+            active = true;
+          }
+        } else if (alpha) {
+          if ('alphaAction' in k) {
+            subText = k.alphaAction === X ? '🚫' : (k.alpha || '');
+            active = true;
+          }
+        } else {
+          if ('shiftAction' in k && k.shift) subText = k.shift;
+          else if ('alphaAction' in k && k.alpha) subText = k.alpha;
+        }
+
+        const mainText = k.main;
+        if (subText) {
+          const sub = document.createElement('span');
+          sub.className = 'sub';
+          sub.textContent = subText;
+          btn.appendChild(sub);
+        }
+        const main = document.createElement('span');
+        main.className = 'main';
+        main.textContent = mainText === '🚫' ? '🚫' : mainText;
+        if (mainText === '🚫') main.classList.add('emoji');
+        btn.appendChild(main);
+
+        if (k.main === '2ndf' && shift) btn.classList.add('active');
+        if (k.main === 'alpha' && alpha) btn.classList.add('active');
+
+        btn.addEventListener('click', () => {
+          if (k.main === '2ndf') { shift = !shift; alpha = false; renderKeys(); return; }
+          if (k.main === 'alpha') { alpha = !alpha; shift = false; renderKeys(); return; }
+
+          const modeShift = shift;
+          const modeAlpha = alpha;
+          shift = false;
+          alpha = false;
+
+          let action = k.action;
+          if (modeShift && 'shiftAction' in k) action = k.shiftAction;
+          else if (modeAlpha && 'alphaAction' in k) action = k.alphaAction;
+
+          if (action === X) {
+            renderKeys();
+            return;
+          }
+          if (action) {
+            if (action.type === 'ins') insert(action.text);
+            else if (action.type === 'act') action.fn();
+          }
+          renderKeys();
+        });
+
+        keysEl.appendChild(btn);
+      }
+    }
+  }
+
+  function toggleDeg() {
+    deg = !deg;
+    angleBtn.textContent = deg ? '角度：DEG' : '角度：RAD';
+    update();
+  }
+
+  angleBtn.addEventListener('click', toggleDeg);
 
   function normalize(raw) {
-    // frac(a,b) 或 frac(a,b,c)
-    while (/frac\(/i.test(raw)) {
-      const next = raw.replace(/frac\(([^()]*)\)/i, (all, inner) => {
-        const parts = inner.split(",").map(x => x.trim());
-        if (parts.length === 2 && parts[0] && parts[1]) return "((" + parts[0] + ")/(" + parts[1] + "))";
-        if (parts.length === 3 && parts[0] && parts[1] && parts[2]) return "((" + parts[0] + ")+(" + parts[1] + ")/(" + parts[2] + "))";
-        return all;
-      });
-      if (next === raw) break;
-      raw = next;
-    }
-
+    raw = String(raw || '');
+    raw = convertFrac(raw);
     let s = raw.toLowerCase();
     s = s.replace(/lg/g, 'log');
     s = s.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
     s = s.replace(/π/g, 'pi');
     s = s.replace(/√/g, 'sqrt');
     s = s.replace(/²/g, '^2');
+    s = s.replace(/³/g, '^3');
     s = s.replace(/\s+/g, '');
-    s = s.replace(/(\d|\)|pi|e)(?=(sin|cos|tan|asin|acos|atan|ln|log|ans|sqrt|abs|pi|e|\())/g, (m, p1, p2, offset, str) => {
+    s = s.replace(/(\d|\)|pi|e)(?=(sin|cos|tan|asin|acos|atan|ln|log|ans|sqrt|cbrt|abs|exp|ncr|npr|mod|root|rand|pi|e|\())/g, (m, p1, p2, offset, str) => {
       if (/^\d$/.test(m)) {
         const before = str.slice(0, offset);
         if (/log\d*$/.test(before)) return m;
       }
       return m + '*';
     });
-    s = s.replace(/(pi|e)(?=(\d|\(|sin|cos|tan|asin|acos|atan|ln|log|ans|sqrt|abs|pi|e))/g, '$1*');
+    s = s.replace(/(pi|e)(?=(\d|\(|sin|cos|tan|asin|acos|atan|ln|log|ans|sqrt|cbrt|abs|exp|ncr|npr|mod|root|rand|pi|e))/g, '$1*');
     s = s.replace(/\)(?=\d)/g, ')*');
     return s;
+  }
+
+  function convertFrac(src) {
+    let out = '';
+    let i = 0;
+    while (i < src.length) {
+      if (src.slice(i, i + 5).toLowerCase() === 'frac(') {
+        let depth = 1;
+        let j = i + 5;
+        while (j < src.length && depth > 0) {
+          if (src[j] === '(') depth++;
+          else if (src[j] === ')') depth--;
+          j++;
+        }
+        if (depth !== 0) { out += src.slice(i); break; }
+        const inner = src.slice(i + 5, j - 1);
+        const args = splitTopLevel(inner).map(a => convertFrac(a.trim()));
+        if (args.length === 2 && args[0] && args[1]) {
+          out += `((${args[0]})/(${args[1]}))`;
+        } else if (args.length === 3 && args[0] && args[1] && args[2]) {
+          out += `((${args[0]})+(${args[1]})/(${args[2]}))`;
+        } else {
+          out += src.slice(i, j);
+        }
+        i = j;
+      } else {
+        out += src[i++];
+      }
+    }
+    return out;
+  }
+
+  function splitTopLevel(s) {
+    const parts = [];
+    let depth = 0;
+    let cur = '';
+    for (const ch of s) {
+      if (ch === '(') depth++;
+      else if (ch === ')') depth--;
+      if (ch === ',' && depth === 0) {
+        parts.push(cur);
+        cur = '';
+      } else {
+        cur += ch;
+      }
+    }
+    parts.push(cur);
+    return parts;
+  }
+
+  function factorial(n) {
+    if (!Number.isFinite(n) || n < 0 || n > 170 || Math.floor(n) !== n) throw new Error('阶乘需非负整数');
+    let r = 1;
+    for (let i = 2; i <= n; i++) r *= i;
+    return r;
   }
 
   function evaluateNormalized(s, isDeg, ansVal) {
     let pos = 0;
     const len = s.length;
-
     function skip() { while (pos < len && s[pos] === ' ') pos++; }
     function isDigit(c) { return c >= '0' && c <= '9'; }
     function isLetter(c) { return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'); }
@@ -303,7 +437,9 @@
       let v = parsePrimary();
       while (true) {
         skip();
-        if (s[pos] === '%') { pos++; v = v / 100; }
+        const c = s[pos];
+        if (c === '!') { pos++; v = factorial(v); }
+        else if (c === '%') { pos++; v = v / 100; }
         else break;
       }
       return v;
@@ -345,8 +481,10 @@
       if (name === 'pi') return Math.PI;
       if (name === 'e') return Math.E;
       if (name === 'ans') return ansVal;
+
       const toRad = isDeg ? Math.PI / 180 : 1;
       const fromRad = isDeg ? 180 / Math.PI : 1;
+
       const funcs = {
         sin: x => Math.sin(x * toRad),
         cos: x => Math.cos(x * toRad),
@@ -357,8 +495,16 @@
         ln: x => Math.log(x),
         log: x => Math.log10(x),
         sqrt: x => Math.sqrt(x),
-        abs: x => Math.abs(x)
+        cbrt: x => Math.cbrt(x),
+        abs: x => Math.abs(x),
+        exp: x => Math.exp(x),
+        ncr: (n, r) => factorial(n) / (factorial(r) * factorial(n - r)),
+        npr: (n, r) => factorial(n) / factorial(n - r),
+        mod: (a, b) => a % b,
+        root: (n, x) => Math.pow(x, 1 / n),
+        rand: () => Math.random()
       };
+
       let fn = funcs[name];
       if (!fn && /^log\d+$/.test(name)) {
         const base = parseFloat(name.slice(3));
@@ -368,11 +514,20 @@
         skip();
         if (s[pos] !== '(') throw new Error('函数缺少括号');
         pos++;
-        const arg = parseExpr();
+        const args = [];
         skip();
+        if (s[pos] !== ')') {
+          args.push(parseExpr());
+          skip();
+          while (s[pos] === ',') {
+            pos++;
+            args.push(parseExpr());
+            skip();
+          }
+        }
         if (s[pos] !== ')') throw new Error('括号不匹配');
         pos++;
-        return fn(arg);
+        return fn(...args);
       }
       throw new Error('未知符号: ' + name);
     }
@@ -390,7 +545,7 @@
     return evaluateNormalized(s, isDeg, ans);
   }
 
-    function toSci(n, digits = 8) {
+  function toSci(n, digits = 8) {
     let s = n.toExponential(digits);
     let [m, e] = s.split('e');
     m = m.replace(/0+$/, '').replace(/\.$/, '');
@@ -404,7 +559,7 @@
   function renderMathHTML(s) {
     let t = escapeHTML(s);
     t = t.replace(/frac\(([^()]*)\)/gi, (all, inner) => {
-      const parts = inner.split(",").map(x => x.trim());
+      const parts = inner.split(',').map(x => x.trim());
       if (parts.length === 2) return '<span class="frac"><span class="num">' + parts[0] + '</span><span class="den">' + parts[1] + '</span></span>';
       if (parts.length === 3) return parts[0] + '<span class="frac"><span class="num">' + parts[1] + '</span><span class="den">' + parts[2] + '</span></span>';
       return all;
@@ -414,12 +569,44 @@
     return t;
   }
 
+  function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { [a, b] = [b, a % b]; } return a || 1; }
+
+  function toFraction(n) {
+    if (!Number.isFinite(n)) return null;
+    const sign = n < 0 ? -1 : 1;
+    n = Math.abs(n);
+    if (Math.abs(n - Math.round(n)) < 1e-10) return String(Math.round(n) * sign);
+    let h1 = 1, h2 = 0, k1 = 0, k2 = 1, b = n;
+    for (let i = 0; i < 30; i++) {
+      const a = Math.floor(b);
+      const h = a * h1 + h2;
+      const k = a * k1 + k2;
+      h2 = h1; h1 = h;
+      k2 = k1; k1 = k;
+      if (Math.abs(n - h / k) < 1e-9) {
+        let den = k, num = h;
+        if (den > 10000) break;
+        if (fracMode === 'd/c') return (sign < 0 ? '-' : '') + num + '/' + den;
+        const whole = Math.floor(num / den);
+        const rem = num % den;
+        if (whole > 0) return (sign < 0 ? '-' : '') + whole + ' ' + rem + '/' + den;
+        return (sign < 0 ? '-' : '') + num + '/' + den;
+      }
+      b = 1 / (b - a);
+    }
+    return null;
+  }
+
   function formatNumber(n) {
     if (typeof n !== 'number' || Number.isNaN(n)) return '错误';
     if (!isFinite(n)) return n > 0 ? '∞' : '-∞';
     if (Object.is(n, -0)) return '0';
     const abs = Math.abs(n);
     if (abs === 0) return '0';
+    if (fracDisplay) {
+      const f = toFraction(n);
+      if (f) return f;
+    }
     if (Number.isInteger(n) && abs < 1e12) return String(n);
     if (abs >= 1e12 || abs < 1e-9) return toSci(n);
     let s = n.toPrecision(12);
@@ -428,21 +615,23 @@
     return s;
   }
 
-  function update() {
-    exprLine.innerHTML = renderMathHTML(expr || '0');
+  function renderExpr() {
+    if (!expr) { exprLine.innerHTML = '0'; return; }
+    const a = expr.slice(0, cursor);
+    const b = expr.slice(cursor);
+    exprLine.innerHTML = renderMathHTML(a) + '<span class="cursor"></span>' + renderMathHTML(b);
     exprLine.scrollLeft = exprLine.scrollWidth;
+  }
 
+  function update() {
+    renderExpr();
     if (justEvaluated && lastResultStr) {
       resultLine.innerHTML = renderMathHTML(lastResultStr);
       resultLine.classList.remove('error');
       return;
     }
     resultLine.classList.remove('error');
-
-    if (!expr) {
-      resultLine.innerHTML = '0';
-      return;
-    }
+    if (!expr) { resultLine.innerHTML = '0'; return; }
     try {
       const v = compute(expr, deg);
       resultLine.innerHTML = v === null ? '' : renderMathHTML(formatNumber(v));
@@ -455,22 +644,54 @@
     if (justEvaluated) {
       const startsNew = /^[0-9.()]/.test(text) || text === 'π' || text === 'e' || /^[a-z√]/.test(text);
       expr = startsNew ? '' : (lastResultStr || '');
+      cursor = expr.length;
       justEvaluated = false;
     }
-    expr += text;
+    expr = expr.slice(0, cursor) + text + expr.slice(cursor);
+    cursor += text.length;
+    if (text.endsWith('(')) cursor = cursor; // 光标在括号后
+    update();
+  }
+
+  function moveCursor(delta) {
+    cursor = Math.max(0, Math.min(expr.length, cursor + delta));
+    renderExpr();
+  }
+
+  function backspace() {
+    justEvaluated = false;
+    if (cursor <= 0) return;
+    expr = expr.slice(0, cursor - 1) + expr.slice(cursor);
+    cursor--;
     update();
   }
 
   function clearAll() {
     expr = '';
+    cursor = 0;
     lastResultStr = '';
     justEvaluated = false;
     update();
   }
 
-  function backspace() {
+  function historyCycle() {
+    if (!history.length) return;
+    if (historyPos === -1) historyPos = history.length;
+    historyPos = (historyPos - 1 + history.length + 1) % (history.length + 1);
+    if (historyPos === history.length) {
+      expr = '';
+    } else {
+      expr = history[historyPos];
+    }
+    cursor = expr.length;
     justEvaluated = false;
-    expr = expr.slice(0, -1);
+    update();
+  }
+
+  function toggleFrac() {
+    fracDisplay = !fracDisplay;
+    fracMode = fracMode === 'ab/c' ? 'd/c' : 'ab/c';
+    renderKeys();
     update();
   }
 
@@ -482,6 +703,9 @@
       ans = v;
       lastResultStr = formatNumber(v);
       justEvaluated = true;
+      history.push(expr);
+      if (history.length > 50) history.shift();
+      historyPos = -1;
       resultLine.innerHTML = renderMathHTML(lastResultStr);
       resultLine.classList.remove('error');
     } catch (e) {
@@ -490,29 +714,6 @@
       justEvaluated = false;
     }
   }
-
-  document.querySelectorAll('button[data-insert]').forEach(btn => {
-    btn.addEventListener('click', () => insert(btn.dataset.insert));
-  });
-
-  document.querySelectorAll('button[data-action]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const a = btn.dataset.action;
-      if (a === 'ac') clearAll();
-      else if (a === 'back') backspace();
-      else if (a === 'eq') doEquals();
-    });
-  });
-
-  ansBtn.addEventListener('click', () => insert('ans'));
-  fracBtn?.addEventListener('click', () => insert('frac('));
-  commaBtn?.addEventListener('click', () => insert(','));
-
-  angleBtn.addEventListener('click', () => {
-    deg = !deg;
-    angleBtn.textContent = deg ? '角度：DEG' : '角度：RAD';
-    update();
-  });
 
   window.addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
@@ -527,13 +728,18 @@
     else if (k === '(' || k === ')') { e.preventDefault(); insert(k); }
     else if (k === '^') { e.preventDefault(); insert('^'); }
     else if (k === '%') { e.preventDefault(); insert('%'); }
+    else if (k === '!') { e.preventDefault(); insert('!'); }
     else if (/^[a-zA-Z]$/.test(k)) { e.preventDefault(); insert(k.toLowerCase()); }
     else if (k === 'Enter' || k === '=') { e.preventDefault(); doEquals(); }
     else if (k === 'Backspace') { e.preventDefault(); backspace(); }
     else if (k === 'Delete') { e.preventDefault(); clearAll(); }
+    else if (k === 'ArrowLeft') { e.preventDefault(); moveCursor(-1); }
+    else if (k === 'ArrowRight') { e.preventDefault(); moveCursor(1); }
+    else if (k === 'ArrowUp') { e.preventDefault(); historyCycle(); }
     else if (k === ' ') { e.preventDefault(); }
   });
 
+  renderKeys();
   update();
 })();
 </script>
