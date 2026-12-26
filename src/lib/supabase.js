@@ -100,6 +100,22 @@ export async function signIn(identifier, password) {
     }
     throw error;
   }
+
+  // 旧账号迁移：有 contact_email 但登录邮箱还是 @ludan.local 时，切到自定义邮箱
+  const signedUser = data?.user;
+  const contactEmail = validateEmail(signedUser?.user_metadata?.contact_email || '');
+  const currentEmail = String(signedUser?.email || '').toLowerCase();
+  if (contactEmail && currentEmail.endsWith('@ludan.local') && currentEmail !== contactEmail) {
+    try {
+      await supa.auth.updateUser({
+        email: contactEmail,
+        data: { ...signedUser.user_metadata, contact_email: contactEmail }
+      });
+    } catch (e) {
+      console.warn('旧账号邮箱迁移失败', e);
+    }
+  }
+
   return data;
 }
 
