@@ -72,6 +72,12 @@
   @keyframes blink { 50% { opacity: 0; } }
 
   .keys { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .keys.num-keys { grid-template-columns: repeat(5, 1fr); margin-top: 6px; }
+  .keys.num-keys .key { min-height: 56px; }
+  .keys.num-keys .key.num .main { font-size: 20px; }
+  .keys.num-keys .key.op .main { font-size: 19px; }
+  .keys.num-keys .key.eq .main { font-size: 20px; }
+  .keys.num-keys .key .main { font-size: 16px; }
   .key {
     position: relative;
     min-height: 50px;
@@ -117,6 +123,7 @@
     <div class="result" id="resultLine">0</div>
   </div>
   <div class="keys" id="keys"></div>
+  <div class="keys num-keys" id="numKeys"></div>
   <div class="hint">Shift / Alpha 切换功能 · 左右键移光标 · 上下键历史 · 🚫 开发中</div>
 </div>
 
@@ -128,6 +135,7 @@
   const resultLine = document.getElementById('resultLine');
   const angleBtn = document.getElementById('angleBtn');
   const keysEl = document.getElementById('keys');
+  const numKeysEl = document.getElementById('numKeys');
 
   let expr = '';
   let cursor = 0;
@@ -225,17 +233,24 @@
 
   function renderKeys() {
     keysEl.innerHTML = '';
+    if (numKeysEl) numKeysEl.innerHTML = '';
+
     const mode = shift ? 'shift' : alpha ? 'alpha' : 'normal';
 
-    for (const row of keys) {
+    keys.forEach((row, rowIndex) => {
+      const isNumSection = rowIndex >= 5;
+      const target = isNumSection && numKeysEl ? numKeysEl : keysEl;
+
       for (const k of row) {
+        if (isNumSection && k.cls === 'empty') continue;
+
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'key ' + (k.cls || '');
 
         if (k.main === '' && k.cls === 'empty') {
           btn.classList.add('empty');
-          keysEl.appendChild(btn);
+          target.appendChild(btn);
           continue;
         }
 
@@ -248,9 +263,6 @@
           mainText = k.main;
           if (k.main === '2ndf' && shift) btn.classList.add('active');
           if (k.main === 'alpha' && alpha) btn.classList.add('active');
-        } else if (k.main === 'ENG' && engMode && mode === 'normal') {
-          mainText = k.main;
-          btn.classList.add('active');
         } else if (mode === 'shift') {
           if ('shiftAction' in k) {
             if (k.shiftAction === X) {
@@ -338,9 +350,9 @@
           renderKeys();
         });
 
-        keysEl.appendChild(btn);
+        target.appendChild(btn);
       }
-    }
+    });
   }
 
   function toggleDeg() {
