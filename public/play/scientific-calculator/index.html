@@ -140,6 +140,7 @@
   let history = [];
   let historyPos = -1;
   let fracDisplay = false;
+  let engMode = false;
   let fracMode = 'ab/c';
 
   const X = null; // 未实现
@@ -182,7 +183,7 @@
     ],
     [
       { main: 'RCL', shift: 'STO', cls: 'fn', action: X, shiftAction: X },
-      { main: 'ENG', shift: '←', cls: 'fn', action: X, shiftAction: act(() => moveCursor(-1)) },
+      { main: 'ENG', shift: '←', cls: 'fn', action: act(() => setEng(true)), shiftAction: act(() => setEng(false)) },
       { main: '(', alpha: 'x', cls: 'fn', action: ins('('), alphaAction: X },
       { main: ')', alpha: 'y', cls: 'fn', action: ins(')'), alphaAction: X },
       { main: ',', cls: 'fn', action: ins(',') },
@@ -247,6 +248,9 @@
           mainText = k.main;
           if (k.main === '2ndf' && shift) btn.classList.add('active');
           if (k.main === 'alpha' && alpha) btn.classList.add('active');
+        } else if (k.main === 'ENG' && engMode && mode === 'normal') {
+          mainText = k.main;
+          btn.classList.add('active');
         } else if (mode === 'shift') {
           if ('shiftAction' in k) {
             if (k.shiftAction === X) {
@@ -639,12 +643,31 @@
     return null;
   }
 
+  function setEng(on) {
+    engMode = Boolean(on);
+    renderKeys();
+    update();
+  }
+
+  function toEng(n) {
+    if (!Number.isFinite(n) || n === 0) return '0';
+    const sign = n < 0 ? '-' : '';
+    const abs = Math.abs(n);
+    const exp = Math.floor(Math.log10(abs));
+    const engExp = Math.floor(exp / 3) * 3;
+    const mant = abs / Math.pow(10, engExp);
+    let m = mant.toPrecision(10);
+    if (m.includes('.')) m = m.replace(/0+$/, '').replace(/\.$/, '');
+    return sign + m + '×10^' + engExp;
+  }
+
   function formatNumber(n) {
     if (typeof n !== 'number' || Number.isNaN(n)) return '错误';
     if (!isFinite(n)) return n > 0 ? '∞' : '-∞';
     if (Object.is(n, -0)) return '0';
     const abs = Math.abs(n);
     if (abs === 0) return '0';
+    if (engMode) return toEng(n);
     if (fracDisplay) {
       const f = toFraction(n);
       if (f) return f;
