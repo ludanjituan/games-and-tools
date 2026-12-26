@@ -108,11 +108,13 @@
   .key.active { background: rgba(232,165,75,.3); border-color: #e8a54b; }
   .key.disabled { opacity: .55; }
   .key.empty { visibility: hidden; pointer-events: none; }
+  .key.span-2 { grid-column: span 2; }
 
   .hint { text-align: center; font-size: 11px; opacity: .4; letter-spacing: .5px; }
   .dpad {
+    grid-column: span 2;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
     grid-template-rows: 1fr 1fr;
     gap: 3px;
     min-height: 50px;
@@ -122,7 +124,7 @@
     border: 1px solid rgba(255,255,255,.08);
     background: rgba(255,255,255,.055);
     color: #f5e6d3;
-    font-size: 13px;
+    font-size: 12px;
     line-height: 1;
     display: flex;
     align-items: center;
@@ -131,13 +133,65 @@
     padding: 0;
   }
   .dpad button:active { transform: scale(.95); }
+  .dpad .blank { visibility: hidden; pointer-events: none; }
+    .settings-modal[hidden] { display: none; }
+  .settings-modal { position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; }
+  .settings-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.45); }
+  .settings-dialog { position: relative; width: min(320px, 90vw); background: #1d150f; border: 1px solid rgba(255,255,255,.12); border-radius: 14px; padding: 14px; color: #f5e6d3; box-shadow: 0 16px 50px rgba(0,0,0,.5); }
+  .settings-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 15px; }
+  .settings-head button { background: transparent; border: none; color: #aaa; font-size: 20px; cursor: pointer; line-height: 1; }
+  .settings-body { font-size: 13px; }
+    .settings-item-title { font-size: 12px; opacity: .7; margin: 8px 0 6px; }
+  .settings-options { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .settings-option {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,.14);
+    background: rgba(255,255,255,.06);
+    color: #f5e6d3;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .settings-option.disabled { opacity: .45; cursor: not-allowed; }
+  .settings-option.active {
+    background: rgba(232,165,75,.25);
+    border-color: #e8a54b;
+    color: #ffd58a;
+  }
+  .settings-hint { font-size: 12px; opacity: .6; line-height: 1.6; }
+    .drg-picker[hidden] { display: none; }
+  .drg-picker {
+    position: fixed;
+    z-index: 100;
+    display: flex;
+    gap: 8px;
+    padding: 8px;
+    border-radius: 14px;
+    background: #1d150f;
+    border: 1px solid rgba(255,255,255,.18);
+    box-shadow: 0 16px 50px rgba(0,0,0,.6);
+  }
+  .drg-picker button {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.12);
+    background: rgba(255,255,255,.06);
+    color: #f5e6d3;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .drg-picker button.active {
+    background: rgba(232,165,75,.3);
+    border-color: #e8a54b;
+    color: #ffd58a;
+  }
   </style>
 </head>
 <body>
 <div class="calc">
   <div class="top">
     <div class="title">🧮 科学计算器</div>
-    <button class="angle" id="angleBtn" type="button">角度：RAD</button>
   </div>
   <div class="display">
     <div class="expr" id="exprLine">0</div>
@@ -154,7 +208,6 @@
 
   const exprLine = document.getElementById('exprLine');
   const resultLine = document.getElementById('resultLine');
-  const angleBtn = document.getElementById('angleBtn');
   const keysEl = document.getElementById('keys');
   const numKeysEl = document.getElementById('numKeys');
 
@@ -162,14 +215,60 @@
   let cursor = 0;
   let lastResultStr = '';
   let justEvaluated = false;
-  let deg = false;
   let shift = false;
   let alpha = false;
   let ans = 0;
   let history = [];
+  let historyKey = 'calcHistory:guest';
+
+  function loadHistory() {
+    try {
+      const raw = localStorage.getItem(historyKey);
+      const arr = raw ? JSON.parse(raw) : [];
+      history = Array.isArray(arr) ? arr.slice(-50) : [];
+    } catch (e) { history = []; }
+    historyPos = -1;
+  }
+
+  function saveHistory() {
+    try {
+      localStorage.setItem(historyKey, JSON.stringify(history.slice(-50)));
+    } catch (e) {}
+  }
   let historyPos = -1;
   let fracDisplay = false;
   let engMode = false;
+  let calcSettings = { mode: 'COMP', regType: '', angleUnit: 'RAD' };
+
+  function loadCalcSettings() {
+    try {
+      const raw = localStorage.getItem('calcSettings');
+      const obj = raw ? JSON.parse(raw) : null;
+      calcSettings = {
+        mode: 'COMP',
+        regType: obj && typeof obj === 'object' ? (obj.regType || '') : '',
+        angleUnit: obj && ['DEG', 'RAD', 'GRA'].includes(obj.angleUnit) ? obj.angleUnit : 'RAD'
+      };
+    } catch (e) {
+      calcSettings = { mode: 'COMP', regType: '', angleUnit: 'RAD' };
+    }
+  }
+
+  function getAngleUnit() {
+    return calcSettings.angleUnit || 'RAD';
+  }
+
+  function saveCalcSettings() {
+    try {
+      localStorage.setItem('calcSettings', JSON.stringify(calcSettings));
+    } catch (e) {}
+  }
+
+  function saveCalcSettings() {
+    try {
+      localStorage.setItem('calcSettings', JSON.stringify(calcSettings));
+    } catch (e) {}
+  }
   let fracMode = 'ab/c';
 
   const X = null; // 未实现
@@ -182,9 +281,7 @@
       { main: '2ndf', cls: 'fn active-toggle', action: act(() => { shift = !shift; alpha = false; }) },
       { main: 'alpha', cls: 'fn', action: act(() => { alpha = !alpha; shift = false; }) },
       { type: 'dpad' },
-      { main: 'mode', shift: 'clr', cls: 'fn', action: act(() => { insert(''); }), shiftAction: act(() => clearAll()) },
-      { main: '', cls: 'empty' },
-      { main: '', cls: 'empty' }
+      { main: '⚙️', cls: 'fn settings-btn span-2', action: act(() => openSettings()) }
     ],
     [
       { main: 'x⁻¹', shift: 'x!', cls: 'fn', action: ins('^-1'), shiftAction: ins('!') },
@@ -246,7 +343,7 @@
       { main: '0', shift: 'Rnd', cls: 'num', action: ins('0'), shiftAction: X },
       { main: '.', shift: 'Ran#', cls: 'num', action: ins('.'), shiftAction: ins('rand()') },
       { main: '×10ˣ', shift: 'π', cls: 'fn', action: ins('×10^'), shiftAction: ins('π') },
-      { main: 'Ans', shift: 'DEG/RAD', cls: 'fn', action: ins('ans'), shiftAction: act(() => toggleDeg()) },
+      { main: 'Ans', shift: 'DRG', cls: 'fn', action: ins('ans'), shiftAction: act(() => showDrgPicker()) },
       { main: '=', shift: '%', cls: 'eq', action: act(() => doEquals()), shiftAction: ins('%') },
       { main: '', cls: 'empty' }
     ]
@@ -269,7 +366,9 @@
           const dpad = document.createElement('div');
           dpad.className = 'dpad';
           const defs = [
+            { text: '', blank: true },
             { text: '↑', fn: () => historyStep(-1) },
+            { text: '', blank: true },
             { text: '←', fn: () => moveCursor(-1) },
             { text: '↓', fn: () => historyStep(1) },
             { text: '→', fn: () => moveCursor(1) }
@@ -278,7 +377,8 @@
             const b = document.createElement('button');
             b.type = 'button';
             b.textContent = d.text;
-            b.addEventListener('click', d.fn);
+            if (d.blank) b.className = 'blank';
+            else b.addEventListener('click', d.fn);
             dpad.appendChild(b);
           }
           target.appendChild(dpad);
@@ -396,13 +496,157 @@
     });
   }
 
-  function toggleDeg() {
-    deg = !deg;
-    angleBtn.textContent = deg ? '角度：DEG' : '角度：RAD';
-    update();
+  function renderSettings() {
+    const body = document.getElementById('settingsBody');
+    if (!body) return;
+
+    const mode = calcSettings.mode || 'COMP';
+    const regType = calcSettings.regType || '';
+
+    body.innerHTML = '';
+
+    const title = document.createElement('div');
+    title.className = 'settings-item-title';
+    title.textContent = '计算模式';
+    body.appendChild(title);
+
+    const group = document.createElement('div');
+    group.className = 'settings-options';
+
+    for (const m of ['COMP', 'SD', 'REG']) {
+      const disabled = m !== 'COMP';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'settings-option' + (mode === m ? ' active' : '') + (disabled ? ' disabled' : '');
+      btn.textContent = disabled ? m + ' 🚫' : m;
+      btn.disabled = disabled;
+      if (!disabled) {
+        btn.addEventListener('click', () => {
+          calcSettings.mode = m;
+          calcSettings.regType = '';
+          saveCalcSettings();
+          renderSettings();
+        });
+      }
+      group.appendChild(btn);
+    }
+    body.appendChild(group);
+    const angTitle = document.createElement('div');
+    angTitle.className = 'settings-item-title';
+    angTitle.textContent = '角度单位';
+    body.appendChild(angTitle);
+
+    const angGroup = document.createElement('div');
+    angGroup.className = 'settings-options angleUnit-group';
+    for (const u of ['DEG', 'RAD', 'GRA']) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'settings-option' + (getAngleUnit() === u ? ' active' : '');
+      b.textContent = u;
+      b.addEventListener('click', () => {
+        calcSettings.angleUnit = u;
+        saveCalcSettings();
+        syncAngleUI();
+        renderSettings();
+        update();
+      });
+      angGroup.appendChild(b);
+    }
+    body.appendChild(angGroup);
+
+
+    const tip = document.createElement('div');
+    tip.className = 'settings-hint';
+    tip.textContent = 'SD / REG 模式开发中';
   }
 
-  angleBtn.addEventListener('click', toggleDeg);
+  function openSettings() {
+    const modal = document.getElementById('settingsModal');
+    if (modal) {
+      renderSettings();
+      modal.hidden = false;
+    }
+  }
+
+  function closeSettings() {
+    const modal = document.getElementById('settingsModal');
+    if (modal) modal.hidden = true;
+  }
+
+  document.getElementById('settingsClose')?.addEventListener('click', closeSettings);
+  document.getElementById('settingsBackdrop')?.addEventListener('click', closeSettings);
+
+  function syncAngleUI() {}
+
+  function convertDrg(targetUnit) {
+    const from = getAngleUnit();
+    if (!['DEG', 'RAD', 'GRA'].includes(from) || !['DEG', 'RAD', 'GRA'].includes(targetUnit)) return;
+
+    let value = null;
+    try {
+      if (expr.trim()) value = compute(expr);
+      else value = ans;
+    } catch (e) { value = ans; }
+
+    if (typeof value !== 'number' || !isFinite(value)) return;
+
+    let rad = value;
+    if (from === 'DEG') rad = value * Math.PI / 180;
+    else if (from === 'GRA') rad = value * Math.PI / 200;
+
+    let out = rad;
+    if (targetUnit === 'DEG') out = rad * 180 / Math.PI;
+    else if (targetUnit === 'GRA') out = rad * 200 / Math.PI;
+
+    ans = out;
+    lastResultStr = formatNumber(out);
+    justEvaluated = true;
+    resultLine.innerHTML = renderMathHTML(lastResultStr);
+    resultLine.classList.remove('error');
+  }
+
+  function showDrgPicker() {
+    const picker = document.getElementById('drgPicker');
+    if (!picker) return;
+    const cur = getAngleUnit();
+    picker.querySelectorAll('button').forEach(b => {
+      b.classList.toggle('active', b.dataset.unit === cur);
+    });
+    picker.hidden = false;
+    picker.style.left = '50%';
+    picker.style.top = '45%';
+    picker.style.transform = 'translate(-50%, -50%)';
+  }
+
+  function hideDrgPicker() {
+    const picker = document.getElementById('drgPicker');
+    if (picker) {
+      picker.hidden = true;
+      picker.style.transform = '';
+    }
+  }
+
+  document.querySelectorAll('#drgPicker button').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      convertDrg(btn.dataset.unit);
+      hideDrgPicker();
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    const picker = document.getElementById('drgPicker');
+    if (picker && !picker.hidden && !picker.contains(e.target)) hideDrgPicker();
+  });
+
+  function cycleAngleUnit() {
+    const order = ['RAD', 'DEG', 'GRA'];
+    const cur = getAngleUnit();
+    calcSettings.angleUnit = order[(order.indexOf(cur) + 1) % order.length];
+    saveCalcSettings();
+    syncAngleUI();
+    update();
+  }
 
   function normalize(raw) {
     raw = String(raw || '');
@@ -482,7 +726,7 @@
     return r;
   }
 
-  function evaluateNormalized(s, isDeg, ansVal) {
+  function evaluateNormalized(s, angleUnit, ansVal) {
     let pos = 0;
     const len = s.length;
     function skip() { while (pos < len && s[pos] === ' ') pos++; }
@@ -581,8 +825,9 @@
       if (name === 'e') return Math.E;
       if (name === 'ans') return ansVal;
 
-      const toRad = isDeg ? Math.PI / 180 : 1;
-      const fromRad = isDeg ? 180 / Math.PI : 1;
+      const unit = angleUnit || getAngleUnit();
+      const toRad = unit === 'DEG' ? Math.PI / 180 : unit === 'GRA' ? Math.PI / 200 : 1;
+      const fromRad = unit === 'DEG' ? 180 / Math.PI : unit === 'GRA' ? 200 / Math.PI : 1;
 
       const funcs = {
         sin: x => Math.sin(x * toRad),
@@ -637,11 +882,11 @@
     return val;
   }
 
-  function compute(raw, isDeg) {
+  function compute(raw) {
     if (!raw.trim()) return null;
     const s = normalize(raw);
     if (!s) return null;
-    return evaluateNormalized(s, isDeg, ans);
+    return evaluateNormalized(s, getAngleUnit(), ans);
   }
 
   function toSci(n, digits = 8) {
@@ -751,7 +996,7 @@
     resultLine.classList.remove('error');
     if (!expr) { resultLine.innerHTML = '0'; return; }
     try {
-      const v = compute(expr, deg);
+      const v = compute(expr);
       resultLine.innerHTML = v === null ? '' : renderMathHTML(formatNumber(v));
     } catch (e) {
       resultLine.textContent = '';
@@ -832,13 +1077,14 @@
   function doEquals() {
     if (!expr) return;
     try {
-      const v = compute(expr, deg);
+      const v = compute(expr);
       if (v === null || !isFinite(v)) throw new Error('无结果');
       ans = v;
       lastResultStr = formatNumber(v);
       justEvaluated = true;
       history.push(expr);
       if (history.length > 50) history.shift();
+      saveHistory();
       historyPos = -1;
       resultLine.innerHTML = renderMathHTML(lastResultStr);
       resultLine.classList.remove('error');
@@ -873,9 +1119,29 @@
     else if (k === ' ') { e.preventDefault(); }
   });
 
+  loadCalcSettings();
+  loadHistory();
+  syncAngleUI();
   renderKeys();
   update();
 })();
 </script>
+<div class="settings-modal" id="settingsModal" hidden>
+  <div class="settings-backdrop" id="settingsBackdrop" onclick="document.getElementById('settingsModal').hidden=true"></div>
+  <div class="settings-dialog">
+    <div class="settings-head">
+      <b>设置</b>
+      <button type="button" id="settingsClose" onclick="document.getElementById('settingsModal').hidden=true">×</button>
+    </div>
+    <div class="settings-body" id="settingsBody">
+      <p style="opacity:.6;font-size:12px">配置项待补充</p>
+    </div>
+  </div>
+</div>
+<div class="drg-picker" id="drgPicker" hidden>
+  <button type="button" data-unit="DEG">D</button>
+  <button type="button" data-unit="RAD">R</button>
+  <button type="button" data-unit="GRA">G</button>
+</div>
 </body>
 </html>
