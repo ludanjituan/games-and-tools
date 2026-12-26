@@ -554,19 +554,86 @@
     const cy = (food.y + 0.5) * cell;
     const pulse = 1 + Math.sin(foodAnim * 4) * 0.045;
     const isShades = Boolean(food.isShades);
-    const rx = cell * (isShades ? 0.43 : 0.36) * pulse;
-    const ry = cell * (isShades ? 0.34 : 0.30) * pulse;
 
     ctx.save();
     ctx.translate(cx, cy);
 
-    // 影子
+    if (isShades) {
+      // 竖版卤蛋 + 墨镜，整体向左转 90°
+      ctx.rotate(-Math.PI / 2);
+
+      const ew = cell * 0.29 * pulse;
+      const eh = cell * 0.38 * pulse;
+
+      // 影子
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.4)';
+      ctx.beginPath();
+      ctx.ellipse(0, eh * 0.72, ew * 1.05, eh * 0.35, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 蛋身
+      const g = ctx.createRadialGradient(-ew * 0.35, -eh * 0.38, ew * 0.1, 0, 0, eh * 1.15);
+      g.addColorStop(0, '#d59a5a');
+      g.addColorStop(0.48, '#8a4a20');
+      g.addColorStop(1, '#3d1c0a');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, ew, eh, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 高光
+      ctx.fillStyle = 'rgba(255, 240, 210, 0.5)';
+      ctx.beginPath();
+      ctx.ellipse(-ew * 0.36, -eh * 0.4, ew * 0.3, eh * 0.14, -0.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+      ctx.beginPath();
+      ctx.arc(-ew * 0.44, -eh * 0.46, ew * 0.08, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 墨镜
+      const gy = -eh * 0.04;
+      const gw = ew * 1.74;
+      const gh = eh * 0.3;
+      ctx.fillStyle = '#111';
+      const rr = gh * 0.36;
+      roundRect(ctx, -gw * 0.52, gy - gh * 0.45, gw * 0.48, gh, rr);
+      ctx.fill();
+      roundRect(ctx, gw * 0.04, gy - gh * 0.45, gw * 0.48, gh, rr);
+      ctx.fill();
+      ctx.fillRect(-gw * 0.05, gy - gh * 0.16, gw * 0.1, gh * 0.16);
+
+      // 镜片反光
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.42)';
+      ctx.lineWidth = Math.max(1.2, cell * 0.035);
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-gw * 0.42, gy - gh * 0.14);
+      ctx.lineTo(-gw * 0.26, gy - gh * 0.22);
+      ctx.moveTo(gw * 0.14, gy - gh * 0.14);
+      ctx.lineTo(gw * 0.3, gy - gh * 0.22);
+      ctx.stroke();
+
+      // 微笑
+      ctx.strokeStyle = '#3a1a08';
+      ctx.lineWidth = Math.max(1.5, cell * 0.045);
+      ctx.beginPath();
+      ctx.arc(0, eh * 0.34, ew * 0.42, Math.PI * 0.2, Math.PI * 0.8);
+      ctx.stroke();
+
+      ctx.restore();
+      return;
+    }
+
+    // 普通卤蛋
+    const rx = cell * 0.36 * pulse;
+    const ry = cell * 0.30 * pulse;
+
     ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
     ctx.beginPath();
-    ctx.ellipse(0, ry * 0.72, rx * 0.95, ry * 0.42, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, ry * 0.62, rx * 0.92, ry * 0.45, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // 蛋身
     const g = ctx.createRadialGradient(-rx * 0.35, -ry * 0.45, rx * 0.08, 0, 0, rx * 1.25);
     g.addColorStop(0, '#cf9355');
     g.addColorStop(0.45, '#8a4a20');
@@ -576,7 +643,6 @@
     ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // 高光
     ctx.fillStyle = 'rgba(255, 240, 210, 0.5)';
     ctx.beginPath();
     ctx.ellipse(-rx * 0.34, -ry * 0.42, rx * 0.26, ry * 0.16, -0.55, 0, Math.PI * 2);
@@ -586,51 +652,19 @@
     ctx.arc(-rx * 0.42, -ry * 0.48, rx * 0.075, 0, Math.PI * 2);
     ctx.fill();
 
-    if (isShades) {
-      // 横躺墨镜：左右两片，尺寸放大
-      const gy = -ry * 0.08;
-      const gw = rx * 1.0;
-      const gh = ry * 0.58;
-      ctx.fillStyle = '#111';
-      ctx.beginPath();
-      ctx.ellipse(-gw * 0.32, gy, gw * 0.36, gh * 0.5, 0, 0, Math.PI * 2);
-      ctx.ellipse(gw * 0.32, gy, gw * 0.36, gh * 0.5, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillRect(-gw * 0.08, gy - gh * 0.18, gw * 0.16, gh * 0.36);
+    ctx.strokeStyle = 'rgba(60, 25, 8, 0.45)';
+    ctx.lineWidth = Math.max(1, cell * 0.03);
+    ctx.beginPath();
+    ctx.ellipse(0, ry * 0.18, rx * 0.58, ry * 0.32, 0.18, 0.2, Math.PI - 0.2);
+    ctx.stroke();
 
-      // 镜片反光
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.48)';
-      ctx.lineWidth = Math.max(1.2, cell * 0.035);
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(-gw * 0.46, gy - gh * 0.14);
-      ctx.lineTo(-gw * 0.26, gy - gh * 0.24);
-      ctx.moveTo(gw * 0.26, gy - gh * 0.14);
-      ctx.lineTo(gw * 0.46, gy - gh * 0.24);
-      ctx.stroke();
-
-      // 微笑
-      ctx.strokeStyle = 'rgba(60, 25, 8, 0.6)';
-      ctx.lineWidth = Math.max(1.4, cell * 0.04);
-      ctx.beginPath();
-      ctx.arc(0, ry * 0.36, rx * 0.3, Math.PI * 0.18, Math.PI * 0.82);
-      ctx.stroke();
-    } else {
-      // 普通卤蛋：微笑 + 葱花
-      ctx.strokeStyle = 'rgba(60, 25, 8, 0.45)';
-      ctx.lineWidth = Math.max(1, cell * 0.03);
-      ctx.beginPath();
-      ctx.ellipse(0, ry * 0.18, rx * 0.58, ry * 0.32, 0.18, 0.2, Math.PI - 0.2);
-      ctx.stroke();
-
-      ctx.fillStyle = '#7fb069';
-      ctx.beginPath();
-      ctx.arc(rx * 0.16, -ry * 0.34, cell * 0.035, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(-rx * 0.06, -ry * 0.56, cell * 0.028, 0, Math.PI * 2);
-      ctx.fill();
-    }
+    ctx.fillStyle = '#7fb069';
+    ctx.beginPath();
+    ctx.arc(rx * 0.16, -ry * 0.34, cell * 0.035, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(-rx * 0.06, -ry * 0.56, cell * 0.028, 0, Math.PI * 2);
+    ctx.fill();
 
     ctx.restore();
   }
