@@ -26,11 +26,23 @@ function validateUsername(name) {
 }
 
 function validateEmail(email) {
-  const e = String(email || '').trim();
+  const e = String(email || '').trim().toLowerCase();
   if (!e) return '';
   if (e.length > 120) throw new Error('邮箱过长');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) throw new Error('邮箱格式不正确');
   return e;
+}
+
+function loginEmailFor(username, contactEmail) {
+  return contactEmail ? contactEmail : usernameToEmail(username);
+}
+
+function mapEmailError(err, fallbackMsg = '用户名已被占用') {
+  const msg = String(err?.message || '');
+  if (/already registered|already exists|user already exists/i.test(msg)) {
+    return new Error(fallbackMsg);
+  }
+  return err;
 }
 
 export async function signUp(username, password, contactEmail) {
@@ -40,20 +52,17 @@ export async function signUp(username, password, contactEmail) {
   const email = validateEmail(contactEmail);
   if (String(password || '').length < 6) throw new Error('密码至少 6 位');
 
-  const data = { username: name };
-  if (email) data.contact_email = email;
+  const loginEmail = loginEmailFor(name, email);
+  const meta = { username: name, contact_email: email };
 
   const { data: res, error } = await supa.auth.signUp({
-    email: usernameToEmail(name),
+    email: loginEmail,
     password,
-    options: { data }
+    options: { data: meta }
   });
 
   if (error) {
-    if (/already registered|already exists|user already exists/i.test(error.message)) {
-      throw new Error('用户名已被占用');
-    }
-    throw error;
+    throw mapEmailError(error, email ? '邮箱或用户名已被占用' : '用户名已被占用');
   }
   return res;
 }
@@ -126,21 +135,24 @@ export async function getCurrentProfile() {
 export async function updateUsername(newName) {
   const supa = getSupabase();
   if (!supa) throw new Error('Supabase 未配置');
+  const user = await getCurrentUser();
+  if (!user) throw new Error('请先登录');
+
   const name = validateUsername(newName);
-  const email = usernameToEmail(name);
+  const contactEmail = validateEmail(user.user_metadata?.contact_email || '');
+  const nextLoginEmail = loginEmailFor(name, contactEmail);
+
   const { data, error } = await supa.auth.updateUser({
-    email,
-    data: { username: name }
+    email: nextLoginEmail,
+    data: { ...user.user_metadata, username: name, contact_email: contactEmail }
   });
   if (error) {
-    if (/already registered|already exists|user already exists/i.test(error.message)) {
-      throw new Error('用户名已被占用');
-    }
-    throw error;
+    throw mapEmailError(error, contactEmail ? '邮箱或用户名已被占用' : '用户名已被占用');
   }
-  const user = data?.user || (await getCurrentUser());
-  if (user) {
-    await supa.from('high_scores').update({ username: name }).eq('user_id', user.id);
+
+  const updated = data?.user || (await getCurrentUser());
+  if (updated) {
+    await supa.from('high_scores').update({ username: name }).eq('user_id', updated.id);
   }
   return name;
 }
@@ -150,11 +162,18 @@ export async function updateContactEmail(contactEmail) {
   if (!supa) throw new Error('Supabase 未配置');
   const user = await getCurrentUser();
   if (!user) throw new Error('请先登录');
+
   const email = validateEmail(contactEmail);
+  const username = user.user_metadata?.username || '';
+  const nextLoginEmail = loginEmailFor(username, email);
+
   const { error } = await supa.auth.updateUser({
+    email: nextLoginEmail,
     data: { ...user.user_metadata, contact_email: email }
   });
-  if (error) throw error;
+  if (error) {
+    throw mapEmailError(error, '邮箱已被占用');
+  }
   return email;
 }
 
