@@ -11,9 +11,18 @@
     "type": "web",
     "playUrl": "/play/snake-egg/index.html",
     "cover": "/covers/snake-egg.svg",
-    "version": "1.0.0",
-    "updated": "2026-12-18",
+    "version": "1.1.0",
+    "updated": "2026-12-26",
     "changelog": [
+      {
+        "version": "1.1.0",
+        "date": "2026-12-26",
+        "changes": [
+          "有概率生成戴墨镜的卤蛋特殊食物",
+          "吃掉墨镜卤蛋后蛇头戴墨镜并加分",
+          "戴墨镜时撞墙或撞自己可保命一次，随后墨镜碎掉"
+        ]
+      },
       {
         "version": "1.0.0",
         "date": "2026-12-18",

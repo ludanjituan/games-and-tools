@@ -162,6 +162,7 @@
     <div class="stats">
       <div class="stat"><span>分数</span><b id="score">0</b></div>
       <div class="stat"><span>最高</span><b id="best">0</b></div>
+      <div class="stat"><span>墨镜</span><b id="shades">无</b></div>
     </div>
   </header>
   <div class="stage">
@@ -174,7 +175,7 @@
       </div>
     </div>
   </div>
-  <div class="hint">方向键 / WASD · 空格暂停 · 滑动可玩</div>
+  <div class="hint">方向键 / WASD · 空格暂停 · 滑动可玩 · 墨镜卤蛋可护体一次</div>
 </div>
 <script>
 (() => {
@@ -204,6 +205,7 @@
   let dir = { x: 1, y: 0 };
   let nextDir = { x: 1, y: 0 };
   let food = null;
+  let hasShades = false;
   let score = 0;
   let best = 0;
 
@@ -232,6 +234,11 @@
   let popups = [];
   let shake = 0;
   let foodAnim = 0;
+
+  const shadesEl = document.getElementById('shades');
+  function updateShadesUI() {
+    if (shadesEl) shadesEl.textContent = hasShades ? '戴着' : '无';
+  }
 
   bestEl.textContent = String(best);
 
@@ -311,6 +318,7 @@
 
   function playEat() { beep(640, 980, 0.12, 'triangle', 0.09); }
   function playDie() { beep(230, 65, 0.42, 'sawtooth', 0.1); }
+  function playShadesBreak() { beep(880, 280, 0.16, 'square', 0.08); }
 
   function reset() {
     const cx = Math.floor(COLS / 2);
@@ -325,6 +333,8 @@
     nextDir = { x: 1, y: 0 };
     score = 0;
     scoreEl.textContent = '0';
+    hasShades = false;
+    updateShadesUI();
     tickMs = BASE_TICK;
     acc = 0;
     particles = [];
@@ -345,7 +355,8 @@
         if (!occupied) free.push({ x, y });
       }
     }
-    food = free.length ? free[Math.floor(Math.random() * free.length)] : null;
+    const pos = free.length ? free[Math.floor(Math.random() * free.length)] : null;
+    food = pos ? { x: pos.x, y: pos.y, isShades: Math.random() < 0.18 } : null;
   }
 
   function startGame() {
@@ -372,6 +383,15 @@
     getGameCloudReady().then(c => c?.saveBestScore?.('snake-egg', best));
   }
 
+  function consumeShades(head) {
+    hasShades = false;
+    updateShadesUI();
+    shake = Math.max(shake, 12);
+    burst(head.x, head.y);
+    playShadesBreak();
+    popups.push({ x: head.x, y: head.y, text: '墨镜碎了', life: 1 });
+  }
+
   function step() {
     prevSnake = snake.map(p => ({ x: p.x, y: p.y }));
     dir = { x: nextDir.x, y: nextDir.y };
@@ -379,14 +399,29 @@
     const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
 
     if (head.x < 0 || head.x >= COLS || head.y < 0 || head.y >= ROWS) {
-      die();
-      return;
+      if (hasShades) {
+        head.x = (head.x + COLS) % COLS;
+        head.y = (head.y + ROWS) % ROWS;
+        consumeShades(head);
+      } else {
+        die();
+        return;
+      }
     }
 
     const willEat = food && head.x === food.x && head.y === food.y;
     const limit = willEat ? snake.length : snake.length - 1;
+    let hitSelf = false;
     for (let i = 0; i < limit; i++) {
       if (snake[i].x === head.x && snake[i].y === head.y) {
+        hitSelf = true;
+        break;
+      }
+    }
+    if (hitSelf) {
+      if (hasShades) {
+        consumeShades(head);
+      } else {
         die();
         return;
       }
@@ -395,11 +430,16 @@
     snake.unshift(head);
 
     if (willEat) {
-      score += 10;
+      const isShadesEgg = Boolean(food && food.isShades);
+      score += isShadesEgg ? 20 : 10;
       scoreEl.textContent = String(score);
       tickMs = Math.max(MIN_TICK, BASE_TICK - Math.floor(score / 10) * 4);
       burst(food.x, food.y);
-      popups.push({ x: food.x, y: food.y, text: '+10', life: 1 });
+      popups.push({ x: food.x, y: food.y, text: isShadesEgg ? '+20 墨镜' : '+10', life: 1 });
+      if (isShadesEgg) {
+        hasShades = true;
+        updateShadesUI();
+      }
       shake = 6;
       playEat();
       spawnFood();
@@ -523,6 +563,23 @@
     ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
     ctx.fill();
 
+    if (food.isShades) {
+      ctx.fillStyle = '#111';
+      ctx.beginPath();
+      ctx.ellipse(-rx * 0.38, -ry * 0.05, rx * 0.32, ry * 0.2, 0, 0, Math.PI * 2);
+      ctx.ellipse(rx * 0.38, -ry * 0.05, rx * 0.32, ry * 0.2, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillRect(-rx * 0.12, -ry * 0.13, rx * 0.24, ry * 0.1);
+      ctx.strokeStyle = 'rgba(255,255,255,.45)';
+      ctx.lineWidth = Math.max(1, cell * 0.03);
+      ctx.beginPath();
+      ctx.moveTo(-rx * 0.48, -ry * 0.1);
+      ctx.lineTo(-rx * 0.28, -ry * 0.15);
+      ctx.moveTo(rx * 0.28, -ry * 0.1);
+      ctx.lineTo(rx * 0.48, -ry * 0.15);
+      ctx.stroke();
+    }
+
     ctx.fillStyle = 'rgba(255, 240, 210, 0.5)';
     ctx.beginPath();
     ctx.ellipse(-rx * 0.34, -ry * 0.42, rx * 0.26, ry * 0.16, -0.55, 0, Math.PI * 2);
@@ -635,6 +692,24 @@
       ctx.beginPath();
       ctx.arc(ex - eyeR * 0.18, ey - eyeR * 0.22, eyeR * 0.16, 0, Math.PI * 2);
       ctx.fill();
+    }
+
+    if (hasShades) {
+      ctx.fillStyle = '#111';
+      const rot = Math.atan2(dir.y, dir.x);
+      for (let s = -1; s <= 1; s += 2) {
+        const ex = headPt.x + dir.x * eyeFwd + perp.x * eyeOff * s;
+        const ey = headPt.y + dir.y * eyeFwd + perp.y * eyeOff * s;
+        ctx.beginPath();
+        ctx.ellipse(ex, ey, eyeR * 1.45, eyeR * 1.0, rot, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.strokeStyle = '#111';
+      ctx.lineWidth = cell * 0.08;
+      ctx.beginPath();
+      ctx.moveTo(headPt.x + dir.x * eyeFwd + perp.x * eyeOff * -0.4, headPt.y + dir.y * eyeFwd + perp.y * eyeOff * -0.4);
+      ctx.lineTo(headPt.x + dir.x * eyeFwd + perp.x * eyeOff * 0.4, headPt.y + dir.y * eyeFwd + perp.y * eyeOff * 0.4);
+      ctx.stroke();
     }
   }
 
