@@ -168,18 +168,18 @@
     [
       { main: 'x⁻¹', shift: 'x!', cls: 'fn', action: ins('^-1'), shiftAction: ins('!') },
       { main: 'nCr', shift: 'nPr', cls: 'fn', action: ins('nCr('), shiftAction: ins('nPr(') },
-      { main: 'logₙ', cls: 'fn', action: ins('log') },
+      { main: '', cls: 'empty' },
       { main: 'Pol', shift: 'Rec', cls: 'fn', action: X, shiftAction: X },
       { main: 'x³', shift: '∛', cls: 'fn', action: ins('^3'), shiftAction: ins('cbrt(') },
       { main: '', cls: 'empty' }
     ],
     [
       { main: 'ab/c', shift: 'd/c', cls: 'fn', action: act(() => toggleFrac()), shiftAction: act(() => toggleFrac()) },
-      { main: '√', shift: 'x²', cls: 'fn', action: ins('√('), shiftAction: ins('^2') },
+      { main: '√', cls: 'fn', action: ins('√(') },
+      { main: 'x²', cls: 'fn', action: ins('^2') },
       { main: '^', shift: 'ˣ√', cls: 'fn', action: ins('^'), shiftAction: ins('root(') },
-      { main: 'lg', cls: 'fn', action: ins('lg(') },
-      { main: 'ln', shift: 'eˣ', alpha: 'e', cls: 'fn', action: ins('ln('), shiftAction: ins('exp('), alphaAction: ins('e') },
-      { main: '', cls: 'empty' }
+      { main: 'logₙ', cls: 'fn', action: ins('log') },
+      { main: 'ln', shift: 'eˣ', alpha: 'e', cls: 'fn', action: ins('ln('), shiftAction: ins('exp('), alphaAction: ins('e') }
     ],
     [
       { main: '(-)', alpha: 'a', cls: 'fn', action: ins('-'), alphaAction: X },
@@ -226,7 +226,7 @@
       { main: '.', shift: 'Ran#', cls: 'num', action: ins('.'), shiftAction: ins('rand()') },
       { main: '×10ˣ', shift: 'π', cls: 'fn', action: ins('×10^'), shiftAction: ins('π') },
       { main: 'Ans', shift: 'DEG/RAD', cls: 'fn', action: ins('ans'), shiftAction: act(() => toggleDeg()) },
-      { main: '=', shift: '%', alpha: 'mod', cls: 'eq', action: act(() => doEquals()), shiftAction: ins('%'), alphaAction: ins('mod(') },
+      { main: '=', shift: '%', cls: 'eq', action: act(() => doEquals()), shiftAction: ins('%') },
       { main: '', cls: 'empty' }
     ]
   ];
