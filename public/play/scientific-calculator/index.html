@@ -141,6 +141,8 @@
     <div class="top">
     <div class="title">🧮 科学计算器</div>
     <div class="top-actions">
+      <button class="angle" id="fracBtn" type="button">frac</button>
+      <button class="angle" id="commaBtn" type="button">,</button>
       <button class="angle" id="ansBtn">Ans</button>
       <button class="angle" id="angleBtn">角度：RAD</button>
     </div>
@@ -194,7 +196,7 @@
     <button class="eq" data-action="eq">=</button>
   </div>
 
-  <div class="hint">支持键盘输入 · Enter 计算 · Delete 清空 · ans 上一结果 · logN 任意底数 · frac(a,b) 分数</div>
+  <div class="hint">支持键盘输入 · Enter 计算 · Delete 清空 · ans 上一结果 · logN 任意底数 · frac(a,b) 或 frac(a,b,c)</div>
 </div>
 
 <script>
@@ -205,6 +207,8 @@
   const resultLine = document.getElementById('resultLine');
   const angleBtn = document.getElementById('angleBtn');
   const ansBtn = document.getElementById('ansBtn');
+  const fracBtn = document.getElementById('fracBtn');
+  const commaBtn = document.getElementById('commaBtn');
 
   let expr = '';
   let lastResultStr = '';
@@ -501,6 +505,8 @@
   });
 
   ansBtn.addEventListener('click', () => insert('ans'));
+  fracBtn?.addEventListener('click', () => insert('frac('));
+  commaBtn?.addEventListener('click', () => insert(','));
 
   angleBtn.addEventListener('click', () => {
     deg = !deg;
